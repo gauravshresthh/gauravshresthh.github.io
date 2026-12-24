@@ -108,6 +108,12 @@ const works = [
   },
 ];
 
+/* narrated Loom recordings; the player loads only when someone presses play */
+const talks = [
+  { id: 'careerai', loom: '7be6761dd1014eecbcea7095c8b8e685', name: 'CareerAI', bg: '#2a1f8f', ink: '#ffffff', line: 'I walk through the site and the resume builder, from choosing a template to editing a finished resume.', work: 'careerai' },
+  { id: 'hisense', loom: 'bde13975ccf14a329691f7424e78c763', name: 'Hisense mobile app', bg: '#00a08f', ink: '#04211e', line: 'I walk through a React Native app for Hisense Academy members, from sign-in to courses, reward points and gift cards.' },
+];
+
 const jobs = [
   ['Now', 'Audit Ai', '', ''],
   ['From Jan 2025', 'Inseed.dev', 'Team Lead and Full-Stack Engineer, remote (US)', 'Led AI mobile products from architecture to release, including Epiphra, NewTree Social, Afterlight and Artizan.'],
@@ -156,6 +162,8 @@ const media = (w, eager) => w.kind === 'phones'
 const poster = w => `<li><a class="poster" href="/work/${w.id}/" style="${vars(w)}"><strong>${w.name}</strong>${
   w.kind === 'number' ? '<em>890 GB</em>' : img(w.phone, '', w.bare ? 'bare' : '')}<span>${w.line}</span></a></li>`;
 
+const talk = (t, tag = 'h3') => `<article class="talk" style="${vars(t)}"><a class="play" href="https://www.loom.com/share/${t.loom}" data-loom="${t.loom}" data-name="${t.name}" aria-label="Play the ${t.name} walkthrough"><img src="/img/talk-${t.id}.webp" width="1920" height="1200" alt="" loading="lazy"><span aria-hidden="true"></span></a><${tag}>${t.name}</${tag}><p>${t.line}</p></article>`;
+
 const finale = `<section class="finale" id="contact">
   <div class="stage">${dusk}</div>
   <div class="flood"><h2>Let's build something worth launching.</h2><a class="mail" href="mailto:${MAIL}">${MAIL}</a></div>
@@ -166,7 +174,7 @@ const footer = `<footer>
   <nav aria-label="Footer"><a href="/work/">Work</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a><a href="https://github.com/gauravshresthh">GitHub</a><span>Kathmandu, Nepal</span></nav>
 </footer>`;
 
-const page = ({ path, title, desc, body, cls = '', style = '', head = '' }) => {
+const page = ({ path, title, desc, body, cls = '', style = '', head = '', share = 'share' }) => {
   const at = p => path.startsWith(p) ? ' aria-current="page"' : '';
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -180,7 +188,7 @@ const page = ({ path, title, desc, body, cls = '', style = '', head = '' }) => {
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}/img/share.jpg">
+<meta property="og:image" content="${SITE}/img/${share}.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#090d12">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -231,6 +239,10 @@ ${tick(['AI products', 'Mobile apps', 'Web platforms', 'Backends', 'Team lead', 
   <div class="stage"><div class="head"><h2>Featured work</h2><a href="/work/">All projects</a></div>
   <ul class="track">${works.map(poster).join('')}</ul></div>
 </section>
+<section class="talks" id="walkthroughs">
+  <div class="duo"><h2>Hear me explain it</h2><p>Two five-minute recordings where I demo a product and talk through how it works.</p></div>
+  <div class="pair">${talks.map(t => talk(t)).join('')}</div>
+</section>
 <section class="craft">
   <h2>What I do</h2>
   <ul>${skills.map(([n, d, i]) => `<li><h3>${n}</h3><p>${d}</p>${img(i, '')}</li>`).join('')}</ul>
@@ -262,8 +274,18 @@ works.forEach((w, i) => {
 </section>
 <section class="say"><p>${words(w.say)}</p></section>
 <section class="credits"><dl>${w.credits.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p>${w.links.map(([t, u]) => `<a class="button" href="${u}">${t}</a>`).join('')}</p></section>
-${w.stills.length ? `<section class="strip stills"><div class="stage"><ul class="track">${w.stills.map(([s, a]) => `<li>${img(s, a, w.bare && s.startsWith('p/') ? 'bare' : s.startsWith('p/') ? 'phone' : 'wide')}</li>`).join('')}</ul></div></section>\n` : ''}<section class="did"><h2>${w.didTitle || 'What I did'}</h2><ul>${w.did.map(d => `<li>${d}</li>`).join('')}</ul></section>
+${w.stills.length ? `<section class="strip stills"><div class="stage"><ul class="track">${w.stills.map(([s, a]) => `<li>${img(s, a, w.bare && s.startsWith('p/') ? 'bare' : s.startsWith('p/') ? 'phone' : 'wide')}</li>`).join('')}</ul></div></section>\n` : ''}${talks.filter(t => t.work === w.id).map(t => `<section class="talks one"><h2>Watch the walkthrough</h2>${talk(t)}</section>\n`).join('')}<section class="did"><h2>${w.didTitle || 'What I did'}</h2><ul>${w.did.map(d => `<li>${d}</li>`).join('')}</ul></section>
 <a class="next" href="/work/${next.id}/" style="${vars(next)}"><span>Next project</span><strong>${next.name}</strong></a>`,
+  });
+});
+
+/* Walkthroughs: one page each, so a link to one shows its own preview */
+talks.forEach((t, i) => {
+  const next = talks[(i + 1) % talks.length];
+  page({
+    path: `/walkthroughs/${t.id}/`, title: `${t.name} walkthrough, by Gaurav Shrestha`, desc: t.line, share: `share-${t.id}`,
+    body: `<section class="talks one first">${talk(t, 'h1')}<p class="go"><a class="button" href="/work/">See the work</a><a class="link" href="/contact/">Contact me</a></p></section>
+<a class="next" href="/walkthroughs/${next.id}/" style="${vars(next)}"><span>Next walkthrough</span><strong>${next.name}</strong></a>`,
   });
 });
 

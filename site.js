@@ -22,3 +22,12 @@ document.querySelectorAll('.feature video').forEach(v => {
   v.closest('.feature').append(b); sync();
   new IntersectionObserver(e => { seen = e[0].isIntersecting; sync(); }).observe(v);
 });
+// Walkthroughs: swap the poster for the Loom player on click. Without scripts the link opens Loom.
+document.querySelectorAll('[data-loom]').forEach(a => a.addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const f = document.createElement('iframe');
+  f.src = `https://www.loom.com/embed/${a.dataset.loom}?autoplay=1&hide_owner=true&hide_share=true&hide_title=true&hideEmbedTopBar=true`;
+  f.title = `${a.dataset.name} walkthrough`; f.allow = 'autoplay; fullscreen'; f.allowFullscreen = true;
+  a.replaceWith(f); f.focus();
+}));
