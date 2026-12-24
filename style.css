@@ -178,5 +178,5 @@ dt{color:var(--soft);font-size:.875rem}dd{margin-bottom:18px;text-wrap:pretty}.l
   }
 }
 /* Without scroll timelines or with reduced motion the scenes stack, each with its own lamp */
-@media(prefers-reduced-motion:reduce){.film .stage>.lamp{height:var(--d)}.home .world::after{content:"";position:absolute;left:var(--lx);top:var(--ly);width:var(--d);height:var(--d);margin:calc(var(--d)/-2);border-radius:50%;background:var(--red)}}
-@supports not (animation-timeline:view()){.home .world::after{content:"";position:absolute;left:var(--lx);top:var(--ly);width:var(--d);height:var(--d);margin:calc(var(--d)/-2);border-radius:50%;background:var(--red)}}
+@media(prefers-reduced-motion:reduce){.film .stage>.lamp{height:var(--d)}.spoken::after,.home .world::after{content:"";position:absolute;left:var(--lx);top:var(--ly);width:var(--d);height:var(--d);margin:calc(var(--d)/-2);border-radius:50%;background:var(--red)}}
+@supports not (animation-timeline:view()){.spoken::after,.home .world::after{content:"";position:absolute;left:var(--lx);top:var(--ly);width:var(--d);height:var(--d);margin:calc(var(--d)/-2);border-radius:50%;background:var(--red)}}
