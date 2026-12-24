@@ -1,0 +1,261 @@
+// Generates every page of the site. Run: node build.mjs
+import { mkdirSync, writeFileSync } from 'node:fs';
+
+const SITE = 'https://gauravshresthh.github.io';
+const MAIL = 'gauravshresthh@gmail.com';
+
+const works = [
+  {
+    id: 'epiphra', name: 'Epiphra', bg: '#ead9c6', ink: '#33251b', kind: 'phones', bare: true,
+    line: 'An AI voice and text assistant for understanding your closest relationships.',
+    say: 'People bring Epiphra the conversations they keep replaying. It listens, answers out loud, and helps them see the pattern.',
+    credits: [['Role', 'Team Lead, Full-Stack Engineer'], ['Company', 'Inseed.dev'], ['Team', 'A QA engineer and a junior React Native developer'], ['Built with', 'React Native, Expo, Google Gemini']],
+    did: ['Led it end to end, from mobile architecture to App Store release and support.', 'Built real-time voice conversations on Google Gemini, with a choice of voices.', 'Designed the prompts, memory flows and safety guardrails.', 'Ran code reviews, QA and release cycles.'],
+    links: [['Visit Epiphra', 'https://www.epiphra.com/']],
+    phones: ['p/epiphra-talk', 'p/epiphra-chat', 'p/epiphra-done'], phone: 'p/epiphra-chat',
+    stills: [['p/epiphra-talk', 'Epiphra ready to listen: Tap to Talk'], ['p/epiphra-chat', 'A conversation about family in Epiphra'], ['p/epiphra-done', 'The end of a reflection: You did well'], ['s/epiphra', 'The Epiphra website']],
+  },
+  {
+    id: 'afterlight', name: 'Afterlight', bg: '#170d30', ink: '#efe9ff', kind: 'phones',
+    line: 'A journal that turns what you say into cosmic artwork and a map of your feelings.',
+    say: 'Speak for a minute. Afterlight turns it into a reflection, paints it as deep space, and places it in a constellation of everything you have felt.',
+    credits: [['Role', 'Lead developer'], ['Company', 'Inseed.dev'], ['First prototype', 'Two weeks'], ['Built with', 'React Native, Expo, LLM pipelines, speech-to-text']],
+    did: ['Led development and shipped the first iOS prototype in a two-week sprint.', 'Architected the full path from voice or text to AI reflection, symbolic image and saved entry.', 'Built voice recording, speech-to-text, feeds, filters and entry views.', 'Added local-first storage and multilingual support.'],
+    links: [['View on the App Store', 'https://apps.apple.com/us/app/afterlight-ai/id6769384491'], ['Visit the site', 'https://afterlight.inseed.dev/']],
+    phones: ['p/afterlight-entry', 'p/afterlight-cover', 'p/afterlight-constellation'], phone: 'p/afterlight-cover', bare: true,
+    stills: [['p/afterlight-entry', 'A reflection with artwork of a desert under a spiral galaxy'], ['p/afterlight-write', 'Writing a new entry'], ['p/afterlight-threads', 'Reflections linked into threads'], ['p/afterlight-constellation', 'Topics drawn as a constellation'], ['p/afterlight-timeline', 'Feelings over time'], ['p/afterlight-logbook', 'The weekly logbook'], ['s/afterlight-web', 'The Afterlight website']],
+  },
+  {
+    id: 'newtree-social', name: 'NewTree Social', bg: '#b9e6da', ink: '#12342b', kind: 'phones', bare: true,
+    line: 'Find local events, reserve a spot in one tap, and meet your kind of people.',
+    say: 'Making friends in a new city is hard. NewTree puts the brunches, gallery walks and matcha meetups near you on one map.',
+    credits: [['Role', 'Team Lead'], ['Company', 'Inseed.dev'], ['Where', 'Florida and Washington, D.C.'], ['Built with', 'React Native']],
+    didTitle: 'What it does',
+    did: ['Shows events nearby on a live map and in a local feed.', 'Reserves a spot in one tap and keeps every plan in one place.', 'Lets venues and hosts create events, fill seats and build a following.', 'Gives each member a profile with interests, plans and reviews.'],
+    links: [['View on the App Store', 'https://apps.apple.com/us/app/newtree-social/id6776629723'], ['Visit NewTree', 'https://www.newtreehq.com']],
+    phones: ['p/newtree-event', 'p/newtree-home', 'p/newtree-map'], phone: 'p/newtree-home',
+    stills: [['p/newtree-map', 'Events on the map'], ['p/newtree-event', 'An art lovers meetup in Sarasota'], ['p/newtree-rsvp', 'Reserving a spot at Books and Brunch'], ['p/newtree-plans', 'Upcoming and past plans'], ['p/newtree-profile', 'A member profile'], ['p/newtree-host', 'A host page with events'], ['p/newtree-location', 'Choosing a city']],
+  },
+  {
+    id: 'artizan', name: 'Artizan', bg: '#0d0b1a', ink: '#f4f1ea', kind: 'phones', bare: true,
+    line: 'Market intelligence for art: prices, auctions, news and your own collection.',
+    say: 'The art market is scattered across auction houses, galleries and portals. Artizan pulls it together and puts a price chart next to the painting.',
+    credits: [['Role', 'Team Lead, Full-Stack Engineer'], ['Company', 'Inseed.dev'], ['Built with', 'React Native, Node.js, data pipelines, image recognition']],
+    did: ['Led the mobile app and the Node.js services behind it.', 'Gathered live data from marketplaces, exhibitions, auctions and art portals around the world.', 'Built artist recognition from uploaded photos.', 'Added price trends, recommendations, nearby auctions and alerts for favourite artists.'],
+    links: [['View on the App Store', 'https://apps.apple.com/us/app/artizanai/id6451500125']],
+    phones: ['p/art-watchlist', 'p/art-valuation', 'p/art-auctions'], phone: 'p/artizan-inventory',
+    stills: [['p/art-cover', 'Where the art market lives'], ['p/art-watchlist', 'Track every artist you follow'], ['p/art-events', 'Find exhibitions near you'], ['p/art-auctions', 'Every auction, one place'], ['p/art-news', 'The art world, every morning'], ['p/art-scan', 'Photograph an artwork and Artizan fills in the rest'], ['p/art-valuation', 'Know what every piece is worth'], ['p/art-sales', 'Close the sale in one place']],
+  },
+  {
+    id: 'metalbox-ai', name: 'Metalbox AI', bg: '#14181a', ink: '#eef3f4', kind: 'web',
+    line: 'One workspace and one subscription for many AI models.',
+    say: 'Every AI model comes with its own app and its own bill. Metalbox puts many of them behind one screen and one subscription.',
+    credits: [['Role', 'Everything'], ['Company', 'Personal project'], ['Built with', 'Next.js, React, TypeScript, Tailwind CSS, Node.js, Python']],
+    did: ['Built the interface, APIs, sign-in and AI services.', 'Connected several language models behind a single chat.', 'Set up deployment, infrastructure and production tuning.', 'Keep it running and growing on my own.'],
+    links: [['Visit Metalbox AI', 'https://metalboxai.com/']],
+    main: 's/metalbox', phone: 'p/metalbox',
+    stills: [['s/metalbox-2', 'Metalbox AI features'], ['s/metalbox-3', 'Metalbox AI creative studio'], ['s/metalbox-4', 'Metalbox AI model list']],
+  },
+  {
+    id: 'careerai', name: 'CareerAI', bg: '#2a1f8f', ink: '#ffffff', kind: 'web',
+    line: 'Resumes and cover letters, written with AI and ready to send.',
+    say: 'It started as a resume builder. Over nearly three years it became a full set of career tools, with AI doing the first draft.',
+    credits: [['Role', 'Senior Software Engineer'], ['Company', 'Maven Solutions'], ['Years', '2022 to 2024'], ['Built with', 'React, TypeScript, Redux Toolkit, Node.js, Express, MySQL, OpenAI, AWS']],
+    did: ['Worked across the React app and the Express API.', 'Used OpenAI to write resumes and cover letters tailored to each job.', 'Built export to PDF and Word.', 'Wrote the database queries and models behind it.'],
+    links: [['Visit CareerAI', 'https://www.careerai.io/']],
+    main: 's/careerai', phone: 'p/careerai',
+    stills: [['s/careerai-2', 'CareerAI resume matching'], ['s/careerai-3', 'CareerAI cover letter editor'], ['p/careerai', 'CareerAI on a phone']],
+  },
+  {
+    id: 'hamro-service', name: 'Hamro Service', bg: '#f3ead9', ink: '#25201a', kind: 'web',
+    line: 'A local marketplace for Nepal: groceries, food and sweets from neighbourhood vendors.',
+    say: 'The shop down the road, on your phone. Hamro Service brings local vendors into one order, paid in cash at the door.',
+    credits: [['For', 'Shoppers and vendors in Nepal'], ['Where', 'Web and Android'], ['Built with', 'TypeScript, React, Node.js']],
+    did: ['One storefront for bakeries, groceries, restaurants and household goods.', 'Vendor pages, search, categories and a single basket.', 'An Android app alongside the website.'],
+    didTitle: 'What it does',
+    links: [['Visit Hamro Service', 'https://www.hamroservice.com.np/']],
+    main: 's/hamro', phone: 'p/hamro',
+    stills: [['s/hamro-2', 'Hamro Service products'], ['s/hamro-3', 'Hamro Service collections'], ['s/hamro-4', 'Hamro Service vendors']],
+  },
+  {
+    id: 'vogue-hong-kong', name: 'Vogue Hong Kong', bg: '#f6d77f', ink: '#101820', kind: 'number',
+    line: 'Moving a magazine and 890 GB of media without breaking a page.',
+    say: '890 GB of photos and media had to leave AWS for DigitalOcean, with every link still working when it landed.',
+    credits: [['Role', 'Team Lead, Full-Stack Engineer'], ['Company', 'Milologic'], ['Moved', '890 GB of production media'], ['Built with', 'AWS S3, DigitalOcean, Docker, WordPress']],
+    did: ['Planned and ran the move from AWS to DigitalOcean.', 'Kept every image and link working throughout.', 'Ran WordPress in Docker on the new servers.', 'Lowered the risk with staged syncs and checked backups.'],
+    links: [['Visit Vogue Hong Kong', 'https://www.voguehk.com/zh/']],
+    stills: [],
+  },
+];
+
+const jobs = [
+  ['Jan 2025 to now', 'Inseed.dev', 'Team Lead and Full-Stack Engineer, remote (US)', 'Leading AI mobile products from architecture to release, including Epiphra, NewTree Social, Afterlight and Artizan.'],
+  ['Dec 2024 to Jan 2025', 'Milologic', 'Team Lead and Full-Stack Engineer, remote (Singapore)', "Vogue Hong Kong's migration, plus multi-tenant SaaS platforms with custom domains and Keycloak sign-in."],
+  ['Jan 2022 to Oct 2024', 'Maven Solutions', 'Senior Software Engineer, remote (US)', "CareerAI's resume and cover letter tools, with React, Express, MySQL and OpenAI."],
+  ['Apr 2021 to Jan 2022', 'EB Pearls', 'Senior Backend Developer, Lalitpur', 'Node.js microservices, Firestore and Google Cloud Functions for the Learnt mobile app.'],
+  ['Nov 2020 to Apr 2021', 'Treeleaf.ai', 'React Developer, Kathmandu', 'The virtual assistant in Anydone, an AI workspace with chat, video calls and tasks.'],
+  ['Sep 2019 to Aug 2020', 'Hash Technologies', 'Full-Stack Developer, Biratnagar', "Hami Nepal, a youth organisation's web app with online donations. Mentored junior developers."],
+  ['Mar 2018 to Sep 2019', 'Corpola Tech', 'React Developer', 'Gymhub, a React Native app with Firebase push notifications.'],
+  ['Sep 2017 to Mar 2018', 'BlendWit International', 'React Developer Intern, Kathmandu', 'Where I started, with JavaScript and React.'],
+];
+
+const skills = [
+  ['Mobile apps', 'React Native, Expo, Firebase, push notifications, store releases', 'p/afterlight-constellation'],
+  ['Applied AI', 'OpenAI, Google Gemini, voice assistants, prompt design, memory, guardrails', 'p/epiphra-chat'],
+  ['Web platforms', 'React, Next.js, TypeScript, Redux, Tailwind CSS, Material UI, Shopify', 'p/careerai'],
+  ['Backends and data', 'Node.js, Express, Python, FastAPI, Flask, Kafka, PostgreSQL, MySQL, MongoDB, Firestore, Redis', 'p/artizan-inventory'],
+  ['Cloud', 'AWS, Google Cloud, Azure, DigitalOcean, Vercel, Docker, Kubernetes, CI/CD', 'p/metalbox'],
+];
+
+const SIZE = { s: [1600, 1000], 'p/afterlight': [640, 1304, '14%/7%'], 'p/epiphra': [590, 1218, '0'], 'p/newtree': [640, 1362, '8%/3.8%'], 'p/artizan': [332, 714, '9%/4.2%'], 'p/art': [460, 996, '4.5%/2.1%'], p: [640, 1385] };
+const img = (src, alt, cls = '', eager = false) => {
+  const [w, h, r] = SIZE[src.split('-')[0]] || SIZE[src[0]];
+  return `<img${cls ? ` class="${cls}"` : ''} src="/img/${src}.webp" width="${w}" height="${h}" alt="${alt}"${r ? ` style="--r:${r}"` : ''}${eager ? '' : ' loading="lazy"'}>`;
+};
+const words = t => t.split(' ').map((w, i, a) => `<span style="--i:${(i / a.length).toFixed(3)}">${w}</span>`).join(' ');
+const letters = t => t.split(' ').map(w => `<span class="w">${[...w].map(c => `<i>${c}</i>`).join('')}</span>`).join(' ');
+const tick = a => { const r = a.map(x => `<li>${x}</li>`).join(''); return `<div class="tick"><ul>${r}</ul><ul aria-hidden="true">${r}</ul></div>`; };
+const shot = `<div class="shot"><img class="back" src="/img/back.webp" alt=""><img class="front" src="/img/gaurav.webp" width="1174" height="1196" alt="Gaurav Shrestha in a dark coat on a snowy street at dusk"></div>`;
+const vars = w => `--bg:${w.bg};--ink:${w.ink}`;
+
+const media = (w, eager) => w.kind === 'phones'
+  ? `<div class="phones${w.bare ? ' bare' : ''}">${w.phones.map(p => img(p, '', '', eager)).join('')}</div>`
+  : w.kind === 'web' ? `<div class="screen">${img(w.main, `${w.name} home page`, '', eager)}</div>`
+  : `<p class="num" aria-label="890 GB"><span aria-hidden="true"></span></p>`;
+
+const poster = w => `<li><a class="poster" href="/work/${w.id}/" style="${vars(w)}"><strong>${w.name}</strong>${
+  w.kind === 'number' ? '<em>890 GB</em>' : img(w.phone, '', w.bare ? 'bare' : '')}<span>${w.line}</span></a></li>`;
+
+const finale = `<section class="finale" id="contact">
+  <div class="stage">${shot}</div>
+  <div class="flood"><h2>Let's build something worth launching.</h2><a class="mail" href="mailto:${MAIL}">${MAIL}</a></div>
+</section>`;
+
+const footer = `<footer>
+  <p class="ghostname" aria-hidden="true">Gaurav Shrestha</p>
+  <nav aria-label="Footer"><a href="/work/">Work</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a><a href="https://github.com/gauravshresthh">GitHub</a><span>Kathmandu, Nepal</span></nav>
+</footer>`;
+
+const page = ({ path, title, desc, body, cls = '', style = '', head = '' }) => {
+  const at = p => path.startsWith(p) ? ' aria-current="page"' : '';
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}</title>
+<meta name="description" content="${desc}">
+<link rel="canonical" href="${SITE}${path}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${SITE}${path}">
+<meta property="og:image" content="${SITE}/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#090d12">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;600&family=League+Gothic&display=swap">
+<link rel="stylesheet" href="/style.css">
+${head}</head>
+<body${cls ? ` class="${cls}"` : ''}${style ? ` style="${style}"` : ''}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="logo" href="/">Gaurav Shrestha</a><nav aria-label="Main"><a href="/work/"${at('/work/')}>Work</a><a href="/about/"${at('/about/')}>About</a><a href="/contact/"${at('/contact/')}>Contact</a></nav></header>
+<main id="main">
+${body}
+</main>
+${footer}
+</body>
+</html>
+`;
+  const file = path.endsWith('.html') ? '.' + path : `.${path}index.html`;
+  mkdirSync(file.slice(0, file.lastIndexOf('/')) || '.', { recursive: true });
+  writeFileSync(file, html);
+};
+
+/* Home */
+page({
+  path: '/', cls: 'home', title: 'Gaurav Shrestha, software engineer and team lead',
+  desc: 'Gaurav Shrestha is a full-stack software engineer and team lead in Kathmandu, Nepal, building AI-powered mobile apps, web platforms and backends.',
+  head: `<script>try{if(sessionStorage.seen)document.documentElement.classList.add('seen');sessionStorage.seen=1}catch(e){}</script>\n`,
+  body: `<div class="card" aria-hidden="true"><p>Gaurav Shrestha</p></div>
+<section class="opening">
+  ${shot}
+  <div class="title">
+    <h1><span class="sr">Gaurav Shrestha</span><span aria-hidden="true">${letters('Gaurav Shrestha')}</span></h1>
+    <p>Software engineer and team lead. I build AI-powered apps, from first idea to launch.</p>
+    <a class="button" href="/work/">See the work</a>
+  </div>
+</section>
+${tick(['AI products', 'Mobile apps', 'Web platforms', 'Backends', 'Team lead', 'Kathmandu, Nepal'])}
+<section class="say"><p>${words('For more than eight years I have led small teams and shipped products people talk to, shop with and get hired through.')}</p></section>
+<section class="reel" aria-label="Product reel">
+  <div class="stage"><div class="frame">
+    ${works.filter(w => w.kind !== 'number').map((w, i) => `<figure style="--n:${i};${vars(w)}">${media(w)}<figcaption>${w.name}</figcaption></figure>`).join('\n    ')}
+    <button id="reel" type="button" aria-pressed="false">Pause</button>
+  </div></div>
+</section>
+<section class="strip" id="work">
+  <div class="stage"><div class="head"><h2>Featured work</h2><a href="/work/">All projects</a></div>
+  <ul class="track">${works.map(poster).join('')}</ul></div>
+</section>
+<section class="craft">
+  <h2>What I do</h2>
+  <ul>${skills.map(([n, d, i]) => `<li><h3>${n}</h3><p>${d}</p>${img(i, '')}</li>`).join('')}</ul>
+</section>
+<section class="snow">
+  <div class="duo"><div class="window"><img src="/img/gaurav.webp" width="1174" height="1196" alt="Portrait of Gaurav Shrestha" loading="lazy"></div>
+  <div><h2>Based in Kathmandu. Working across time zones.</h2><p>I've led teams and shipped remotely for companies in the US and Singapore, usually as the person who owns a product from its architecture to the day it launches and after.</p><a class="link" href="/about/">More about me</a></div></div>
+  ${tick(jobs.map(j => j[1]))}
+</section>
+${finale}
+<script>
+{const b=document.getElementById('reel');b.onclick=()=>{const p=b.parentNode.classList.toggle('paused');b.textContent=p?'Play':'Pause';b.setAttribute('aria-pressed',p)}}
+</script>`,
+});
+
+/* Work */
+page({
+  path: '/work/', title: 'Work by Gaurav Shrestha', desc: 'Mobile apps, AI products and platforms built by Gaurav Shrestha.',
+  body: `<section class="plain"><h1>The work</h1><p>Apps I led, platforms I helped grow, and one I run on my own.</p></section>
+<ul class="wall">${works.map(poster).join('')}</ul>`,
+});
+
+/* Projects */
+works.forEach((w, i) => {
+  const next = works[(i + 1) % works.length];
+  page({
+    path: `/work/${w.id}/`, cls: 'project', style: vars(w), title: `${w.name}, by Gaurav Shrestha`, desc: w.line,
+    body: `<section class="feature k-${w.kind}${w.name.length > 9 ? ' long' : ''}">
+  <h1>${w.name}</h1>
+  <p>${w.line}</p>
+  ${media(w, true)}
+</section>
+<section class="say"><p>${words(w.say)}</p></section>
+<section class="credits"><dl>${w.credits.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><p>${w.links.map(([t, u]) => `<a class="button" href="${u}">${t}</a>`).join('')}</p></section>
+${w.stills.length ? `<section class="strip stills"><div class="stage"><ul class="track">${w.stills.map(([s, a]) => `<li>${img(s, a, w.bare && s.startsWith('p/') ? 'bare' : s.startsWith('p/') ? 'phone' : 'wide')}</li>`).join('')}</ul></div></section>\n` : ''}<section class="did"><h2>${w.didTitle || 'What I did'}</h2><ul>${w.did.map(d => `<li>${d}</li>`).join('')}</ul></section>
+<a class="next" href="/work/${next.id}/" style="${vars(next)}"><span>Next project</span><strong>${next.name}</strong></a>`,
+  });
+});
+
+/* About */
+page({
+  path: '/about/', cls: 'about', title: 'About Gaurav Shrestha', desc: 'Eight years of building software, from a React internship in Kathmandu to leading AI product teams.',
+  body: `<section class="opening">
+  ${shot}
+  <div class="title"><h1>From intern to team lead</h1><p>I started with JavaScript in 2017. Now I lead AI products for companies on the other side of the world.</p></div>
+</section>
+<section class="say"><p>${words('I like owning the whole thing: the architecture, the prompts, the release, and what happens after launch.')}</p></section>
+<section class="years"><h2>Experience</h2><ol>${jobs.map(([t, c, r, d]) => `<li><time>${t}</time><div><h3>${c}</h3><p>${r}</p></div><p>${d}</p></li>`).join('')}</ol></section>
+<section class="snow kit"><h2>What I work with</h2><dl>${skills.map(([n, d]) => `<div><dt>${n}</dt><dd>${d}</dd></div>`).join('')}<div><dt>Education</dt><dd>Master's in Computer Science and IT, Tribhuvan University, 2025. Bachelor's in Computer Science and IT, Samriddhi College, 2019.</dd></div></dl></section>
+${finale}`,
+});
+
+/* Contact */
+page({
+  path: '/contact/', cls: 'contact', title: 'Contact Gaurav Shrestha', desc: 'Email Gaurav Shrestha about AI products, mobile apps and web platforms.',
+  body: `<section class="hello">${shot}<div><h1>Tell me what you're making.</h1><a class="mail" href="mailto:${MAIL}">${MAIL}</a><p>Or find me on <a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a> and <a href="https://github.com/gauravshresthh">GitHub</a>. I'm in Kathmandu, Nepal, and used to working across time zones.</p></div></section>`,
+});
+
+page({ path: '/404.html', title: 'Page not found', desc: 'This page does not exist.', body: `<section class="plain"><h1>Scene missing</h1><p>This page doesn't exist. <a href="/">Go to the start</a>.</p></section>` });
