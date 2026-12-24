@@ -111,7 +111,7 @@ const works = [
 /* narrated Loom recordings; the player loads only when someone presses play */
 const talks = [
   { id: 'careerai', loom: '7be6761dd1014eecbcea7095c8b8e685', name: 'CareerAI', bg: '#2a1f8f', ink: '#ffffff', line: 'I walk through the site and the resume builder, from choosing a template to editing a finished resume.', work: 'careerai' },
-  { id: 'hisense', loom: 'bde13975ccf14a329691f7424e78c763', name: 'Hisense mobile app', bg: '#00a08f', ink: '#04211e', line: 'I walk through a React Native app for Hisense Academy members, from sign-in to courses, reward points and gift cards.' },
+  { id: 'hisense', loom: 'bde13975ccf14a329691f7424e78c763', name: 'Hisense mobile app', bg: '#00a08f', ink: '#04211e', line: 'A freelance project. I walk through the React Native app for Hisense Academy members, from sign-in to courses, reward points and gift cards.' },
 ];
 
 const jobs = [
