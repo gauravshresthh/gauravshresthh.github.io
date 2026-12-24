@@ -116,9 +116,10 @@ const talks = [
 
 const jobs = [
   ['Now', 'Audit Ai', '', ''],
-  ['From Jan 2025', 'Inseed.dev', 'Team Lead and Full-Stack Engineer, remote (US)', 'Led AI mobile products from architecture to release, including Epiphra, NewTree Social, Afterlight and Artizan.'],
-  ['Dec 2024 to Jan 2025', 'Milologic', 'Team Lead and Full-Stack Engineer, remote (Singapore)', "Vogue Hong Kong's migration, plus multi-tenant SaaS platforms with custom domains and Keycloak sign-in."],
-  ['Jan 2022 to Oct 2024', 'Maven Solutions', 'Senior Software Engineer, remote (US)', "CareerAI's resume and cover letter tools, with React, Express, MySQL and OpenAI."],
+  ['Jan 2026 to Nov 2026', 'Inseed.dev', 'Team Lead and Full-Stack Engineer, remote (US)', 'Led AI mobile products from architecture to release, including Epiphra, NewTree Social, Afterlight and Artizan.'],
+  ['Oct 2024 to Jan 2026', 'Milologic', 'Team Lead and Full-Stack Engineer, remote (Singapore)', "Vogue Hong Kong's migration, plus multi-tenant SaaS platforms with custom domains and Keycloak sign-in."],
+  ['May 2024 to Oct 2024', 'Monotype', 'Senior Software Engineer, through UBA Solutions', "The frontend of MyFonts, Monotype's font marketplace: landing page, navigation, components and analytics, in Shopify Liquid and React."],
+  ['Jan 2022 to Apr 2024', 'Maven Solutions', 'Senior Software Engineer, remote (US)', "CareerAI's resume and cover letter tools, with React, Express, MySQL and OpenAI."],
   ['Apr 2021 to Jan 2022', 'EB Pearls', 'Senior Backend Developer, Lalitpur', 'Node.js microservices, Firestore and Google Cloud Functions for the Learnt mobile app.'],
   ['Nov 2020 to Apr 2021', 'Treeleaf.ai', 'React Developer, Kathmandu', 'The virtual assistant in Anydone, an AI workspace with chat, video calls and tasks.'],
   ['Sep 2019 to Aug 2020', 'Hash Technologies', 'Full-Stack Developer, Biratnagar', "Hami Nepal, a youth organisation's web app with online donations. Mentored junior developers."],
