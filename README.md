@@ -4,6 +4,7 @@ Source of [gauravshresthh.github.io](https://gauravshresthh.github.io/), a stati
 
 - `build.mjs`: all content and page templates. Run `node build.mjs` to regenerate the HTML
 - `style.css`: design and scroll-driven animation, in plain CSS
+- `site.js`, `video/`: product demos. Website demos are recordings of the public sites, app demos are assembled from real app screens
 - `img/`: portrait and product screenshots
 
 To preview, run `python3 -m http.server` and open http://localhost:8000.

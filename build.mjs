@@ -23,7 +23,7 @@ const works = [
     did: ['Led development and shipped the first iOS prototype in a two-week sprint.', 'Architected the full path from voice or text to AI reflection, symbolic image and saved entry.', 'Built voice recording, speech-to-text, feeds, filters and entry views.', 'Added local-first storage and multilingual support.'],
     links: [['View on the App Store', 'https://apps.apple.com/us/app/afterlight-ai/id6769384491'], ['Visit the site', 'https://afterlight.inseed.dev/']],
     phones: ['p/afterlight-entry', 'p/afterlight-cover', 'p/afterlight-constellation'], phone: 'p/afterlight-cover', bare: true,
-    stills: [['p/afterlight-entry', 'A reflection with artwork of a desert under a spiral galaxy'], ['p/afterlight-write', 'Writing a new entry'], ['p/afterlight-threads', 'Reflections linked into threads'], ['p/afterlight-constellation', 'Topics drawn as a constellation'], ['p/afterlight-timeline', 'Feelings over time'], ['p/afterlight-logbook', 'The weekly logbook'], ['s/afterlight-web', 'The Afterlight website']],
+    stills: [['p/afterlight-entry', 'A reflection with artwork of a desert under a spiral galaxy'], ['p/afterlight-write', 'Writing a new entry'], ['p/afterlight-threads', 'Reflections linked into threads'], ['p/afterlight-constellation', 'Topics drawn as a constellation'], ['p/afterlight-timeline', 'Feelings over time'], ['p/afterlight-logbook', 'The weekly logbook'], ['s/afterlight', 'The Afterlight website']],
   },
   {
     id: 'newtree-social', name: 'NewTree Social', bg: '#b9e6da', ink: '#12342b', kind: 'phones', bare: true,
@@ -67,6 +67,26 @@ const works = [
     stills: [['s/careerai-2', 'CareerAI resume matching'], ['s/careerai-3', 'CareerAI cover letter editor'], ['p/careerai', 'CareerAI on a phone']],
   },
   {
+    id: 'learnt', name: 'Learnt', bg: '#c9f3f2', ink: '#0d3b40', kind: 'web',
+    line: 'A workplace training platform. I built backend services for its mobile app.',
+    say: 'Learnt is used by companies to train their staff. Its mobile app needed backend services of its own.',
+    credits: [['Role', 'Senior Backend Developer'], ['Company', 'EB Pearls'], ['Years', '2021 to 2022'], ['Built with', 'Node.js, Firestore, Google Cloud Functions']],
+    did: ['Built Node.js microservices for the mobile app.', 'Worked with Firestore for data and Google Cloud Functions for serverless code.'],
+    links: [['Visit Learnt', 'https://learntbusiness.com.au/']],
+    main: 's/learnt', phone: 'p/learnt',
+    stills: [['s/learnt-1', 'Progress tracking on the Learnt website'], ['s/learnt-2', 'The Learnt learning and communication platform'], ['p/learnt', 'The Learnt website on a phone']],
+  },
+  {
+    id: 'anydone', name: 'Anydone', bg: '#1d2430', ink: '#eaf3ff', kind: 'web',
+    line: 'An AI workspace with chat, video calls and tasks. I worked on its virtual assistant.',
+    say: "Anydone kept a team's messages, calls and tasks in one workspace. The virtual assistant had to work inside it.",
+    credits: [['Role', 'React Developer'], ['Company', 'Treeleaf.ai'], ['Years', '2020 to 2021'], ['Built with', 'React']],
+    did: ["Worked on the virtual assistant's interface in React."],
+    links: [['Visit Anydone', 'https://www.anydone.com/']],
+    main: 's/anydone', phone: 'p/anydone',
+    stills: [['s/anydone-1', 'Anydone products today'], ['s/anydone-2', 'About Anydone'], ['p/anydone', 'The Anydone website on a phone']],
+  },
+  {
     id: 'hamro-service', name: 'Hamro Service', bg: '#f3ead9', ink: '#25201a', kind: 'web',
     line: 'A local marketplace for Nepal: groceries, food and sweets from neighbourhood vendors.',
     say: 'The shop down the road, on your phone. Hamro Service brings local vendors into one order, paid in cash at the door.',
@@ -108,27 +128,36 @@ const skills = [
   ['Cloud', 'AWS, Google Cloud, Azure, DigitalOcean, Vercel, Docker, Kubernetes, CI/CD', 'p/metalbox'],
 ];
 
-const SIZE = { s: [1600, 1000], 'p/afterlight': [640, 1304, '14%/7%'], 'p/epiphra': [590, 1218, '0'], 'p/newtree': [640, 1362, '8%/3.8%'], 'p/artizan': [332, 714, '9%/4.2%'], 'p/art': [460, 996, '4.5%/2.1%'], p: [640, 1385] };
+const SIZE = { s: [2880, 1800], 'p/afterlight': [706, 1453, '14%/6.8%'], 'p/epiphra': [1080, 2230, '0'], 'p/newtree': [904, 1924, '10%/4.7%'], 'p/artizan': [896, 1928, '9%/4.2%'], 'p/art': [1242, 2688, '4.5%/2.1%'], p: [1170, 2532] };
 const img = (src, alt, cls = '', eager = false) => {
-  const [w, h, r] = SIZE[src.split('-')[0]] || SIZE[src[0]];
-  return `<img${cls ? ` class="${cls}"` : ''} src="/img/${src}.webp" width="${w}" height="${h}" alt="${alt}"${r ? ` style="--r:${r}"` : ''}${eager ? '' : ' loading="lazy"'}>`;
+  const [w, h, r] = SIZE[src.split('-')[0]] || SIZE[src[0]], web = src[0] === 's';
+  return `<img${cls ? ` class="${cls}"` : ''} src="/img/${src}.webp" srcset="/img/${src}-sm.webp ${web ? 1200 : 520}w, /img/${src}.webp ${w}w" sizes="${web ? '100vw' : '(max-width:820px) 60vw, 24vw'}" width="${w}" height="${h}" alt="${alt}"${r ? ` style="--r:${r}"` : ''}${eager ? '' : ' loading="lazy"'}>`;
+};
+/* silent demo of the product, played by site.js only while it is on screen */
+const RADIUS = { epiphra: '12.5%/6.05%', afterlight: '14%/6.8%', 'newtree-social': '10%/4.7%', artizan: '9%/4.2%' };
+const PHONE = { epiphra: [940, 1942], afterlight: [706, 1452], 'newtree-social': [904, 1924], artizan: [896, 1928] };
+const demo = w => {
+  const [x, y] = PHONE[w.id] || [1920, 1200];
+  return `<video width="${x}" height="${y}" poster="/video/${w.id}.webp" muted loop playsinline preload="none" aria-label="Demo of ${w.name}"${RADIUS[w.id] ? ` style="--r:${RADIUS[w.id]}"` : ''}>${PHONE[w.id] ? '' : `<source src="/video/${w.id}-sm.mp4" type="video/mp4" media="(max-width:820px)">`}<source src="/video/${w.id}.mp4" type="video/mp4"></video>`;
 };
 const words = t => t.split(' ').map((w, i, a) => `<span style="--i:${(i / a.length).toFixed(3)}">${w}</span>`).join(' ');
 const letters = t => t.split(' ').map(w => `<span class="w">${[...w].map(c => `<i>${c}</i>`).join('')}</span>`).join(' ');
 const tick = a => { const r = a.map(x => `<li>${x}</li>`).join(''); return `<div class="tick"><ul>${r}</ul><ul aria-hidden="true">${r}</ul></div>`; };
 const shot = `<div class="shot"><img class="back" src="/img/back.webp" alt=""><img class="front" src="/img/gaurav.webp" width="1174" height="1196" alt="Gaurav Shrestha in a dark coat on a snowy street at dusk"></div>`;
+/* the same street and lamp without the portrait, which appears once, on the home page */
+const dusk = `<div class="shot dusk" aria-hidden="true"><i></i></div>`;
 const vars = w => `--bg:${w.bg};--ink:${w.ink}`;
 
 const media = (w, eager) => w.kind === 'phones'
-  ? `<div class="phones${w.bare ? ' bare' : ''}">${w.phones.map(p => img(p, '', '', eager)).join('')}</div>`
-  : w.kind === 'web' ? `<div class="screen">${img(w.main, `${w.name} home page`, '', eager)}</div>`
+  ? `<div class="phones${w.bare ? ' bare' : ''}">${w.phones.map((p, i) => i === 1 ? demo(w) : img(p, '', '', eager)).join('')}</div>`
+  : w.kind === 'web' ? `<div class="screen">${demo(w)}</div>`
   : `<p class="num" aria-label="890 GB"><span aria-hidden="true"></span></p>`;
 
 const poster = w => `<li><a class="poster" href="/work/${w.id}/" style="${vars(w)}"><strong>${w.name}</strong>${
   w.kind === 'number' ? '<em>890 GB</em>' : img(w.phone, '', w.bare ? 'bare' : '')}<span>${w.line}</span></a></li>`;
 
 const finale = `<section class="finale" id="contact">
-  <div class="stage">${shot}</div>
+  <div class="stage">${dusk}</div>
   <div class="flood"><h2>Let's build something worth launching.</h2><a class="mail" href="mailto:${MAIL}">${MAIL}</a></div>
 </section>`;
 
@@ -159,6 +188,7 @@ const page = ({ path, title, desc, body, cls = '', style = '', head = '' }) => {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;600&family=League+Gothic&display=swap">
 <link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
 ${head}</head>
 <body${cls ? ` class="${cls}"` : ''}${style ? ` style="${style}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -206,14 +236,11 @@ ${tick(['AI products', 'Mobile apps', 'Web platforms', 'Backends', 'Team lead', 
   <ul>${skills.map(([n, d, i]) => `<li><h3>${n}</h3><p>${d}</p>${img(i, '')}</li>`).join('')}</ul>
 </section>
 <section class="snow">
-  <div class="duo"><div class="window"><img src="/img/gaurav.webp" width="1174" height="1196" alt="Portrait of Gaurav Shrestha" loading="lazy"></div>
-  <div><h2>Based in Kathmandu. Working across time zones.</h2><p>I've led teams and shipped remotely for companies in the US and Singapore, usually as the person who owns a product from its architecture to the day it launches and after.</p><a class="link" href="/about/">More about me</a></div></div>
+  <div class="duo"><h2>Based in Kathmandu. Working across time zones.</h2>
+  <div><p>I've led teams and shipped remotely for companies in the US and Singapore, usually as the person who owns a product from its architecture to the day it launches and after.</p><a class="link" href="/about/">More about me</a></div></div>
   ${tick(jobs.map(j => j[1]))}
 </section>
-${finale}
-<script>
-{const b=document.getElementById('reel');b.onclick=()=>{const p=b.parentNode.classList.toggle('paused');b.textContent=p?'Play':'Pause';b.setAttribute('aria-pressed',p)}}
-</script>`,
+${finale}`,
 });
 
 /* Work */
@@ -244,7 +271,7 @@ ${w.stills.length ? `<section class="strip stills"><div class="stage"><ul class=
 page({
   path: '/about/', cls: 'about', title: 'About Gaurav Shrestha', desc: 'Eight years of building software, from a React internship in Kathmandu to leading AI product teams.',
   body: `<section class="opening">
-  ${shot}
+  ${dusk}
   <div class="title"><h1>From intern to team lead</h1><p>I started with JavaScript in 2017. Since then I've led AI products for companies on the other side of the world.</p></div>
 </section>
 <section class="say"><p>${words('I like owning the whole thing: the architecture, the prompts, the release, and what happens after launch.')}</p></section>
@@ -256,7 +283,7 @@ ${finale}`,
 /* Contact */
 page({
   path: '/contact/', cls: 'contact', title: 'Contact Gaurav Shrestha', desc: 'Email Gaurav Shrestha about AI products, mobile apps and web platforms.',
-  body: `<section class="hello">${shot}<div><h1>Tell me what you're making.</h1><a class="mail" href="mailto:${MAIL}">${MAIL}</a><p>Or find me on <a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a> and <a href="https://github.com/gauravshresthh">GitHub</a>. I'm in Kathmandu, Nepal, and used to working across time zones.</p></div></section>`,
+  body: `<section class="hello">${dusk}<div><h1>Tell me what you're making.</h1><a class="mail" href="mailto:${MAIL}">${MAIL}</a><p>Or find me on <a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a> and <a href="https://github.com/gauravshresthh">GitHub</a>. I'm in Kathmandu, Nepal, and used to working across time zones.</p></div></section>`,
 });
 
 page({ path: '/404.html', title: 'Page not found', desc: 'This page does not exist.', body: `<section class="plain"><h1>Scene missing</h1><p>This page doesn't exist. <a href="/">Go to the start</a>.</p></section>` });
