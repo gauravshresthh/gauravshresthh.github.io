@@ -89,7 +89,8 @@ const works = [
 ];
 
 const jobs = [
-  ['Jan 2025 to now', 'Inseed.dev', 'Team Lead and Full-Stack Engineer, remote (US)', 'Leading AI mobile products from architecture to release, including Epiphra, NewTree Social, Afterlight and Artizan.'],
+  ['Now', 'Audit Ai', '', ''],
+  ['From Jan 2025', 'Inseed.dev', 'Team Lead and Full-Stack Engineer, remote (US)', 'Led AI mobile products from architecture to release, including Epiphra, NewTree Social, Afterlight and Artizan.'],
   ['Dec 2024 to Jan 2025', 'Milologic', 'Team Lead and Full-Stack Engineer, remote (Singapore)', "Vogue Hong Kong's migration, plus multi-tenant SaaS platforms with custom domains and Keycloak sign-in."],
   ['Jan 2022 to Oct 2024', 'Maven Solutions', 'Senior Software Engineer, remote (US)', "CareerAI's resume and cover letter tools, with React, Express, MySQL and OpenAI."],
   ['Apr 2021 to Jan 2022', 'EB Pearls', 'Senior Backend Developer, Lalitpur', 'Node.js microservices, Firestore and Google Cloud Functions for the Learnt mobile app.'],
@@ -244,10 +245,10 @@ page({
   path: '/about/', cls: 'about', title: 'About Gaurav Shrestha', desc: 'Eight years of building software, from a React internship in Kathmandu to leading AI product teams.',
   body: `<section class="opening">
   ${shot}
-  <div class="title"><h1>From intern to team lead</h1><p>I started with JavaScript in 2017. Now I lead AI products for companies on the other side of the world.</p></div>
+  <div class="title"><h1>From intern to team lead</h1><p>I started with JavaScript in 2017. Since then I've led AI products for companies on the other side of the world.</p></div>
 </section>
 <section class="say"><p>${words('I like owning the whole thing: the architecture, the prompts, the release, and what happens after launch.')}</p></section>
-<section class="years"><h2>Experience</h2><ol>${jobs.map(([t, c, r, d]) => `<li><time>${t}</time><div><h3>${c}</h3><p>${r}</p></div><p>${d}</p></li>`).join('')}</ol></section>
+<section class="years"><h2>Experience</h2><ol>${jobs.map(([t, c, r, d]) => `<li><time>${t}</time><div><h3>${c}</h3>${r && `<p>${r}</p>`}</div>${d && `<p>${d}</p>`}</li>`).join('')}</ol></section>
 <section class="snow kit"><h2>What I work with</h2><dl>${skills.map(([n, d]) => `<div><dt>${n}</dt><dd>${d}</dd></div>`).join('')}<div><dt>Education</dt><dd>Master's in Computer Science and IT, Tribhuvan University, 2025. Bachelor's in Computer Science and IT, Samriddhi College, 2019.</dd></div></dl></section>
 ${finale}`,
 });
