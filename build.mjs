@@ -267,7 +267,7 @@ page({
 works.forEach((w, i) => {
   const next = works[(i + 1) % works.length];
   page({
-    path: `/work/${w.id}/`, cls: 'project', style: vars(w), title: `${w.name}, by Gaurav Shrestha`, desc: w.line,
+    path: `/work/${w.id}/`, share: `work-${w.id}`, cls: 'project', style: vars(w), title: `${w.name}, by Gaurav Shrestha`, desc: w.line,
     body: `<section class="feature k-${w.kind}${w.name.length > 9 ? ' long' : ''}">
   <h1>${w.name}</h1>
   <p>${w.line}</p>
