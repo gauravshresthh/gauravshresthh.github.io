@@ -115,6 +115,12 @@ i{font-style:normal;display:inline-block}.w{display:inline-block}
 .craft li:hover h3{translate:14px 0;color:var(--lamp)}
 
 /* Snow */
+.words{padding:0 var(--g) clamp(100px,13vw,190px)}
+.words>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,6vw,96px) clamp(32px,6vw,100px);margin:clamp(28px,4vw,60px) 0 clamp(36px,4vw,60px)}
+.words figure{margin:0}.words figure:first-child{grid-column:1/-1}
+.words blockquote{margin:0;font-size:clamp(21px,2vw,30px);line-height:1.35;text-wrap:pretty}
+.words figure:first-child blockquote{font:400 clamp(40px,5.6vw,96px)/1 var(--caps);text-transform:uppercase;color:var(--lamp);max-width:18em;text-indent:-.36em}
+.words figcaption{margin-top:20px;color:var(--haze)}.words figcaption a{display:inline-block;padding-block:6px;font-weight:600;color:var(--ink)}.words figcaption a:hover{color:var(--lamp)}.words figcaption a+span{display:block}
 .snow{background:var(--snow);color:var(--dark);--ink:var(--dark);--bg:var(--snow)}
 .duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,7vw,120px);align-items:center;padding:clamp(80px,11vw,170px) var(--g)}
 .duo{align-items:end}.duo h2{font-size:clamp(48px,6vw,104px)}
@@ -206,6 +212,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
   .finale{--fs:min(26vw,16.5svh)}
   .duo,.years li{grid-template-columns:minmax(0,1fr)}
   .pair{grid-template-columns:minmax(0,1fr)}
+  .words>div{grid-template-columns:minmax(0,1fr)}.words figure:first-child blockquote{text-indent:0}
   .craft ul{width:auto}.craft li{grid-template-columns:minmax(0,1fr)}.craft img{display:none}
   .kit dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   /* the reel on phones: one whole phone per product, with its name and the pause button underneath */
@@ -283,7 +290,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
     @keyframes pan{to{transform:translateX(calc(100vw - 100%))}}
     .stills{--run:170vw}
 
-    h2:not(.flood h2,.head h2),.did li,.years li,.credits div,.craft h3,.wall li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+    h2:not(.flood h2,.head h2),.did li,.years li,.credits div,.craft h3,.words figure,.wall li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
     @keyframes rise{from{opacity:.1;transform:translateY(54px)}}
 
     .feature{view-timeline:--f}

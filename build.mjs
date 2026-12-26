@@ -258,6 +258,12 @@ ${footer}
   writeFileSync(file, html);
 };
 
+/* exact words from public LinkedIn recommendations: never reword them */
+const quotes = [
+  ['He was proactive in identifying potential challenges early on and always approached problem-solving with creativity and precision.', 'Priyansu Pokharel', 'Project manager on a college placement system', 'priyansu-pokharel-673038200'],
+  ['Gaurav has a rare talent for making complex challenges approachable and always took the time to ensure I understood and felt confident.', 'Sresta Malla Thakuri', 'Developer I mentored', 'sresta-malla-thakuri-56558715a'],
+  ['He is a strong and goal oriented team player; with every problem there was a solution.', 'Bibhushan Karki', 'Senior frontend engineer, former teammate', 'bibhushan-karki-3184b013a'],
+];
 /* Home */
 page({
   path: '/', cls: 'home', title: 'Gaurav Shrestha | AI Engineer and Software Engineer in Nepal',
@@ -295,6 +301,11 @@ ${tick(['AI products', 'Mobile apps', 'Web platforms', 'Backends', 'Team lead', 
 <section class="craft">
   <h2>What I do</h2>
   <ul>${skills.map(([n, d, i]) => `<li><h3>${n}</h3><p>${d}</p>${img(i, '')}</li>`).join('')}</ul>
+</section>
+<section class="words">
+  <h2>What people say</h2>
+  <div>${quotes.map(([q, n, r, id]) => `<figure><blockquote>\u201c${q}\u201d</blockquote><figcaption><a href="https://www.linkedin.com/in/${id}/">${n}<span class="sr"> on LinkedIn</span></a><span>${r}</span></figcaption></figure>`).join('')}</div>
+  <p><a class="link" href="https://www.linkedin.com/in/gauravshresthh/details/recommendations/">Read them in full on LinkedIn</a></p>
 </section>
 <section class="snow">
   <div class="duo"><h2>Based in Kathmandu. Working across time zones.</h2>
