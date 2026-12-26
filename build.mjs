@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 
 const SITE = 'https://gauravshresthh.github.io';
 const MAIL = 'gauravshresthh@gmail.com';
+const CV = '/gaurav-shrestha-resume.pdf'; // public copy, without a phone number
 
 const works = [
   {
@@ -45,6 +46,16 @@ const works = [
     links: [['View on the App Store', 'https://apps.apple.com/us/app/artizanai/id6451500125']],
     phones: ['p/art-watchlist', 'p/art-valuation', 'p/art-auctions'], phone: 'p/artizan-inventory',
     stills: [['p/art-cover', 'Where the art market lives'], ['p/art-watchlist', 'Track every artist you follow'], ['p/art-events', 'Find exhibitions near you'], ['p/art-auctions', 'Every auction, one place'], ['p/art-news', 'The art world, every morning'], ['p/art-scan', 'Photograph an artwork and Artizan fills in the rest'], ['p/art-valuation', 'Know what every piece is worth'], ['p/art-sales', 'Close the sale in one place']],
+  },
+  {
+    id: 'myfonts', name: 'MyFonts', bg: '#1560d8', ink: '#ffffff', kind: 'web',
+    line: "Monotype's font marketplace. I oversaw the frontend of the store.",
+    say: 'More than 400,000 fonts, sold in one shop. My job was the part people see: the landing page, the navigation and the pieces every page is made from.',
+    credits: [['Role', 'Senior Software Engineer'], ['Company', 'Monotype, through UBA Solutions'], ['Year', '2024'], ['Built with', 'Shopify Liquid, React']],
+    did: ['Oversaw the frontend in Shopify Liquid and React.', 'Built the landing page, navigation bars and UI components.', 'Developed click interactions and added analytics across the storefront.', 'Contributed to work that helped generate millions in revenue.'],
+    links: [['Visit MyFonts', 'https://www.myfonts.com/']],
+    main: 's/myfonts', phone: 'p/myfonts',
+    stills: [['s/myfonts', 'The MyFonts homepage'], ['p/myfonts', 'The MyFonts homepage on a phone'], ['s/myfonts-2', 'Browsing sans serif fonts on MyFonts']],
   },
   {
     id: 'metalbox-ai', name: 'Metalbox AI', bg: '#14181a', ink: '#eef3f4', kind: 'web',
@@ -116,7 +127,7 @@ const talks = [
 ];
 
 const jobs = [
-  ['Now', 'Audit Ai', '', ''],
+  ['Nov 2026 to now', 'Audit Ai', 'Senior Full-Stack Developer, contractor', 'Full-stack features for an AI-native audit platform for mid-tier firms in the UK, working with the UK team.'],
   ['Jan 2026 to Nov 2026', 'Inseed.dev', 'Team Lead and Full-Stack Engineer, remote (US)', 'Led AI mobile products from architecture to release, including Epiphra, NewTree Social, Afterlight and Artizan.'],
   ['Oct 2024 to Jan 2026', 'Milologic', 'Team Lead and Full-Stack Engineer, remote (Singapore)', "Vogue Hong Kong's migration, plus multi-tenant SaaS platforms with custom domains and Keycloak sign-in."],
   ['May 2024 to Oct 2024', 'Monotype', 'Senior Software Engineer, through UBA Solutions', "The frontend of MyFonts, Monotype's font marketplace: landing page, navigation, components and analytics, in Shopify Liquid and React."],
@@ -174,14 +185,14 @@ const finale = `<section class="finale" aria-label="Contact"><i class="land" id=
     <div class="flood">
       <h2><span class="sr">Let's build something worth launching.</span><span class="big" aria-hidden="true">${lines}</span></h2>
       <div class="write"><a href="mailto:${MAIL}">${MAIL}</a><button type="button" data-copy="${MAIL}" hidden><span aria-live="polite">Copy email</span></button></div>
-      <p class="where"><span data-clock>Based in Kathmandu, Nepal</span><a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a><a href="https://github.com/gauravshresthh">GitHub</a></p>
+      <p class="where"><span data-clock>Based in Kathmandu, Nepal</span><a href="${CV}">Resume</a><a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a><a href="https://github.com/gauravshresthh">GitHub</a></p>
     </div>
   </div>
 </section>`;
 
 const footer = `<footer>
   <p class="ghostname" aria-hidden="true">Gaurav Shrestha</p>
-  <nav aria-label="Footer"><a href="/work/">Work</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a><a href="https://github.com/gauravshresthh">GitHub</a><span>Kathmandu, Nepal</span></nav>
+  <nav aria-label="Footer"><a href="/work/">Work</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="${CV}">Resume</a><a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a><a href="https://github.com/gauravshresthh">GitHub</a><span>Kathmandu, Nepal</span></nav>
 </footer>`;
 
 const page = ({ path, title, desc, body, cls = '', style = '', head = '', share = 'share' }) => {
@@ -234,7 +245,7 @@ page({
   <div class="title">
     <h1><span class="sr">Gaurav Shrestha</span><span aria-hidden="true">${letters('Gaurav Shrestha')}</span></h1>
     <p>Software engineer and team lead. I build AI-powered apps, from first idea to launch.</p>
-    <p class="go"><a class="button" href="/work/">See the work</a><a class="link" href="#showreel">Watch the reel</a></p>
+    <p class="go"><a class="button" href="/work/">See the work</a><a class="link" href="#showreel">Watch the reel</a><a class="link" href="${CV}">Resume</a></p>
   </div>
 </section>
 ${tick(['AI products', 'Mobile apps', 'Web platforms', 'Backends', 'Team lead', 'Kathmandu, Nepal'])}
@@ -308,7 +319,7 @@ page({
   path: '/about/', cls: 'about', title: 'About Gaurav Shrestha', desc: 'Eight years of building software, from a React internship in Kathmandu to leading AI product teams.',
   body: `<section class="opening">
   ${dusk}
-  <div class="title"><h1>From intern to team lead</h1><p>I started with JavaScript in 2017. Since then I've led AI products for companies on the other side of the world.</p></div>
+  <div class="title"><h1>From intern to team lead</h1><p>I started with JavaScript in 2017. Since then I've led AI products for companies on the other side of the world.</p><p class="go"><a class="button" href="${CV}">Read my resume</a></p></div>
 </section>
 <section class="say"><p>${words('I like owning the whole thing: the architecture, the prompts, the release, and what happens after launch.')}</p></section>
 <section class="years"><h2>Experience</h2><ol>${jobs.map(([t, c, r, d]) => `<li><time>${t}</time><div><h3>${c}</h3>${r && `<p>${r}</p>`}</div>${d && `<p>${d}</p>`}</li>`).join('')}</ol></section>
@@ -319,7 +330,7 @@ ${finale}`,
 /* Contact */
 page({
   path: '/contact/', cls: 'contact', title: 'Contact Gaurav Shrestha', desc: 'Email Gaurav Shrestha about AI products, mobile apps and web platforms.',
-  body: `<section class="hello">${dusk}<div><h1>Tell me what you're making.</h1><a class="mail" href="mailto:${MAIL}">${MAIL}</a><p>Or find me on <a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a> and <a href="https://github.com/gauravshresthh">GitHub</a>. I'm in Kathmandu, Nepal, and used to working across time zones.</p></div></section>`,
+  body: `<section class="hello">${dusk}<div><h1>Tell me what you're making.</h1><a class="mail" href="mailto:${MAIL}">${MAIL}</a><p>Or find me on <a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a> and <a href="https://github.com/gauravshresthh">GitHub</a>. I'm in Kathmandu, Nepal, and used to working across time zones.</p><p><a href="${CV}">Read my resume</a> (PDF)</p></div></section>`,
 });
 
 page({ path: '/404.html', title: 'Page not found', desc: 'This page does not exist.', body: `<section class="plain"><h1>Scene missing</h1><p>This page doesn't exist. <a href="/">Go to the start</a>.</p></section>` });
