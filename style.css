@@ -88,6 +88,21 @@ i{font-style:normal;display:inline-block}.w{display:inline-block}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(14px,1.8vw,30px);padding:0 var(--g) clamp(90px,12vw,170px)}
 .wall .poster{--pw:100%;padding:7%}
 
+/* The connector: phrases that rule Nepal out are struck through, one stays lit */
+.sift{--bg:#12305c;--ink:var(--snow);background:var(--bg);color:var(--ink);padding:clamp(80px,11vw,170px) var(--g)}
+.sift .duo{padding:0}.sift .duo>p{margin:0;font-size:20px}
+.sift ul{margin:clamp(48px,7vw,110px) 0;font:400 min(12.4vw,150px)/.98 var(--caps);text-transform:uppercase}
+.sift li{width:max-content;max-width:100%}
+.sift s{position:relative;text-decoration:none;color:#8fa9cf}
+.sift s::after{content:"";position:absolute;left:-.06em;right:-.06em;top:.5em;height:.07em;background:var(--snow);transform-origin:left}
+.sift .yes{color:var(--lamp)}
+.sift .ask{align-items:start}
+.sift h3{font-size:clamp(34px,3.4vw,54px);margin-bottom:14px}.sift .ask p{font-size:18px}
+.sift .ask .q{font-size:clamp(22px,2vw,28px);line-height:1.35;color:var(--lamp)}
+.sift .addr{display:flex;flex-wrap:wrap;max-width:none;margin:18px 0;border:1.5px solid var(--ink)}
+.sift code{flex:1 1 300px;padding:15px 16px;font:500 16px/1.4 "Funnel Sans",sans-serif;overflow-wrap:anywhere;user-select:all}
+.sift button{flex:1 0 auto;min-height:52px;padding:0 22px;font:600 16px "Funnel Sans",sans-serif;color:var(--dark);background:var(--lamp);border:0;cursor:pointer}.sift button[hidden]{display:none}.sift button:hover{background:var(--snow)}
+
 /* Craft */
 .talks{padding:clamp(90px,12vw,180px) var(--g);background:var(--night);color:var(--snow)}
 .talks .duo{padding:0}.talks .duo>p{align-self:end;font-size:20px;color:var(--haze)}
@@ -306,6 +321,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
 
     h2:not(.flood h2,.head h2),.did li,.years li,.credits div,.craft h3,.words figure,.wall li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
     @keyframes rise{from{opacity:.1;transform:translateY(54px)}}
+
+    .sift li{view-timeline:--row}.sift s::after{animation:strike linear both;animation-timeline:--row;animation-range:cover 32% cover 48%}
+    @keyframes strike{from{transform:scaleX(0)}}
+    .sift s{animation:ruled linear both;animation-timeline:--row;animation-range:cover 32% cover 48%}@keyframes ruled{from{color:var(--snow)}}
+    .sift .yes{animation:lit linear both;animation-timeline:--row;animation-range:cover 25% cover 45%}@keyframes lit{from{color:#8fa9cf}}
 
     .feature{view-timeline:--f}
     .feature .screen :is(img,video){animation:flat linear both;animation-timeline:--f;animation-range:contain 0% exit 60%}

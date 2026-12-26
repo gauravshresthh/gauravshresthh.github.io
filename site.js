@@ -111,11 +111,11 @@ document.querySelectorAll('[data-video]').forEach(a => a.addEventListener('click
 // Closing section: copy the address, and show what time it is where I am.
 document.querySelectorAll('[data-copy]').forEach(b => {
   if (!navigator.clipboard) return;
-  const label = b.firstElementChild; let t;
+  const label = b.firstElementChild, was = label.textContent; let t;
   b.hidden = false;
   b.onclick = async () => {
     try { await navigator.clipboard.writeText(b.dataset.copy); label.textContent = 'Copied'; } catch { label.textContent = 'Copy failed'; }
-    clearTimeout(t); t = setTimeout(() => { label.textContent = 'Copy email'; }, 2000);
+    clearTimeout(t); t = setTimeout(() => { label.textContent = was; }, 2000);
   };
 });
 const clock = document.querySelector('[data-clock]');

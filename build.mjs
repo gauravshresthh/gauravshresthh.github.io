@@ -264,6 +264,17 @@ const quotes = [
   ['Gaurav has a rare talent for making complex challenges approachable and always took the time to ensure I understood and felt confident.', 'Sresta Malla Thakuri', 'Developer I mentored', 'sresta-malla-thakuri-56558715a'],
   ['He is a strong and goal oriented team player; with every problem there was a solution.', 'Bibhushan Karki', 'Senior frontend engineer, former teammate', 'bibhushan-karki-3184b013a'],
 ];
+/* The connector. Each struck-out phrase is one it really catches in a listing. */
+const MCP = 'https://remote-jobs-nepal.gauravshresthh.workers.dev/mcp';
+const sift = `<section class="sift" id="connector">
+  <div class="duo"><h2>Remote, but from where?</h2><p>Many remote jobs are only open to people in one country. I built Remote Jobs Nepal, a connector that lets Claude read the small print and bring back the jobs you can do from here.</p></div>
+  <ul>${['US only', 'Based in Germany', 'Must reside in Canada', 'Must live in the UK'].map(t => `<li><s>${t}</s></li>`).join('')}<li class="yes">Open to Nepal</li></ul>
+  <div class="duo ask">
+    <div><h3>Try asking</h3><p class="q">\u201cFind me React Native jobs I can do from Nepal.\u201d</p><p>It searches Himalayas, Remotive and Remote OK, says how sure it is that Nepal is accepted, and links you to the original listing. No sign-in, and it never applies for you.</p></div>
+    <div><h3>Add it to Claude</h3><p>In Claude, open Connectors, choose Add custom connector, and paste this address.</p><p class="addr"><code>${MCP}</code><button type="button" data-copy="${MCP}" hidden><span aria-live="polite">Copy address</span></button></p><p class="built">Built with TypeScript, the MCP SDK and Cloudflare Workers.</p><p><a class="link" href="https://github.com/gauravshresthh/job-search-mcp">Read the code on GitHub</a></p></div>
+  </div>
+</section>`;
+
 /* Home */
 page({
   path: '/', cls: 'home', title: 'Gaurav Shrestha | AI Engineer and Software Engineer in Nepal',
@@ -298,6 +309,7 @@ ${tick(['AI products', 'Mobile apps', 'Web platforms', 'Backends', 'Team lead', 
   <div class="duo"><h2>Hear me explain it</h2><p>Two five-minute recordings where I demo a product and talk through how it works.</p></div>
   <div class="pair">${talks.map(t => talk(t)).join('')}</div>
 </section>
+${sift}
 <section class="craft">
   <h2>What I do</h2>
   <ul>${skills.map(([n, d, i]) => `<li><h3>${n}</h3><p>${d}</p>${img(i, '')}</li>`).join('')}</ul>
