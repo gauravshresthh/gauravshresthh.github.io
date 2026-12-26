@@ -187,6 +187,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
 .years h3{font-size:clamp(38px,4.4vw,72px)}.years time,.years div p{color:var(--haze)}.years div p{margin-top:8px}
 .kit{padding:clamp(80px,11vw,160px) var(--g)}
 .kit dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(28px,4vw,64px);margin-top:clamp(28px,4vw,60px)}
+.brief{padding-bottom:0}
 .kit dt{font:400 38px/1 var(--caps);text-transform:uppercase}.kit dd{margin-top:10px}
 
 /* Contact */

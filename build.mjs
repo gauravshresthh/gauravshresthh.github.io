@@ -202,7 +202,24 @@ const footer = `<footer>
   <nav aria-label="Footer"><a href="/work/">Work</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="${CV}">Resume</a><a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a><a href="https://github.com/gauravshresthh">GitHub</a><span>Kathmandu, Nepal</span></nav>
 </footer>`;
 
+/* facts for search engines and AI assistants. Everything here is also said in plain words on the pages */
+const UPDATED = '2026-12-27'; // change when the content changes
+const ME = { '@id': `${SITE}/#gaurav` };
+const person = {
+  '@type': 'Person', ...ME, name: 'Gaurav Shrestha', url: `${SITE}/`, image: `${SITE}/img/gaurav.webp`, email: `mailto:${MAIL}`,
+  jobTitle: ['AI Engineer', 'Full-Stack Software Engineer'],
+  description: 'AI engineer and full-stack software engineer in Kathmandu, Nepal, with more than eight years of experience building AI-powered mobile apps, web platforms and backends.',
+  address: { '@type': 'PostalAddress', addressLocality: 'Kathmandu', addressCountry: 'NP' }, nationality: { '@type': 'Country', name: 'Nepal' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Tribhuvan University' },
+  knowsAbout: ['Artificial intelligence', 'LLM applications', 'OpenAI API', 'Google Gemini', 'Voice assistants', 'Prompt engineering', 'React Native', 'React', 'Next.js', 'TypeScript', 'Node.js', 'Python', 'Cloud infrastructure'],
+  knowsLanguage: ['en', 'ne', 'hi'],
+  sameAs: ['https://www.linkedin.com/in/gauravshresthh', 'https://github.com/gauravshresthh'],
+};
+const ld = (...g) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g })}</script>\n`;
+const crumbs = (...c) => ({ '@type': 'BreadcrumbList', itemListElement: c.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) });
+const paths = [];
 const page = ({ path, title, desc, body, cls = '', style = '', head = '', share = 'share' }) => {
+  if (!path.endsWith('.html')) paths.push(path);
   const at = p => path.startsWith(p) ? ' aria-current="page"' : '';
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -243,15 +260,15 @@ ${footer}
 
 /* Home */
 page({
-  path: '/', cls: 'home', title: 'Gaurav Shrestha, software engineer and team lead',
-  desc: 'Gaurav Shrestha is a full-stack software engineer and team lead in Kathmandu, Nepal, building AI-powered mobile apps, web platforms and backends.',
-  head: `<script>try{if(sessionStorage.seen)document.documentElement.classList.add('seen');sessionStorage.seen=1}catch(e){}</script>\n`,
+  path: '/', cls: 'home', title: 'Gaurav Shrestha | AI Engineer and Software Engineer in Nepal',
+  desc: 'Gaurav Shrestha is an AI engineer and full-stack software engineer in Kathmandu, Nepal, with 8+ years building AI-powered mobile apps, web platforms and backends.',
+  head: `<script>try{if(sessionStorage.seen)document.documentElement.classList.add('seen');sessionStorage.seen=1}catch(e){}</script>\n` + ld({ '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: 'Gaurav Shrestha', inLanguage: 'en', publisher: ME }, person),
   body: `<div class="card" aria-hidden="true"><p>Gaurav Shrestha</p></div>
 <section class="opening">
   ${shot}
   <div class="title">
     <h1><span class="sr">Gaurav Shrestha</span><span aria-hidden="true">${letters('Gaurav Shrestha')}</span></h1>
-    <p>Software engineer and team lead. I build AI-powered apps, from first idea to launch.</p>
+    <p>AI engineer and team lead in Nepal. I build AI-powered apps, from first idea to launch.</p>
     <p class="go"><a class="button" href="/work/">See the work</a><a class="link" href="#showreel">Watch the reel</a><a class="link" href="${CV}">Resume</a></p>
   </div>
 </section>
@@ -289,7 +306,7 @@ ${finale}`,
 
 /* Work */
 page({
-  path: '/work/', title: 'Work by Gaurav Shrestha', desc: 'Mobile apps, AI products and platforms built by Gaurav Shrestha.',
+  path: '/work/', title: 'AI apps and software projects | Gaurav Shrestha', desc: 'AI apps, mobile apps and web platforms from Gaurav Shrestha, an AI and software engineer in Nepal: Epiphra, Afterlight, Artizan, MyFonts, Vogue Hong Kong and more.', head: ld(crumbs(['Home', '/'], ['Work', '/work/'])),
   body: `<section class="plain"><h1>The work</h1><p>Apps I led, platforms I helped grow, and one I run on my own.</p></section>
 <ul class="wall">${works.map(poster).join('')}</ul>`,
 });
@@ -298,7 +315,8 @@ page({
 works.forEach((w, i) => {
   const next = works[(i + 1) % works.length];
   page({
-    path: `/work/${w.id}/`, share: `work-${w.id}`, cls: 'project', style: vars(w), title: `${w.name}, by Gaurav Shrestha`, desc: w.line,
+    path: `/work/${w.id}/`, share: `work-${w.id}`, cls: 'project', style: vars(w), title: `${w.name} | Project by Gaurav Shrestha`, desc: `${w.line} See the work of Gaurav Shrestha, AI and software engineer in Nepal.`,
+    head: ld({ '@type': 'CreativeWork', name: w.name, description: `${w.line} ${w.say}`, url: `${SITE}/work/${w.id}/`, image: `${SITE}/img/work-${w.id}.jpg`, contributor: ME, sameAs: w.links.map(l => l[1]) }, { '@type': 'Person', ...ME, name: person.name, url: person.url }, crumbs(['Home', '/'], ['Work', '/work/'], [w.name, `/work/${w.id}/`])),
     body: `<section class="feature k-${w.kind}${w.name.length > 9 ? ' long' : ''}">
   <h1>${w.name}</h1>
   <p>${w.line}</p>
@@ -322,13 +340,21 @@ talks.forEach((t, i) => {
 });
 
 /* About */
+const to = id => `<a href="/work/${id}/">${works.find(w => w.id === id).name}</a>`;
+const brief = [
+  ['Who I am', "I'm Gaurav Shrestha, an AI engineer and full-stack software engineer based in Kathmandu, Nepal. I've been building software since 2017."],
+  ['AI I have shipped', `${to('epiphra')}, a voice and text assistant. ${to('afterlight')}, a voice journal. ${to('artizan')}, an art market app. All three are on the App Store.`],
+  ['Where I work', "Remotely from Nepal, with teams in the US, the UK and Singapore. I've worked on products for Monotype and Vogue Hong Kong."],
+];
 page({
-  path: '/about/', cls: 'about', title: 'About Gaurav Shrestha', desc: 'Eight years of building software, from a React internship in Kathmandu to leading AI product teams.',
+  path: '/about/', cls: 'about', title: 'About Gaurav Shrestha | AI and Software Engineer in Kathmandu', desc: 'Gaurav Shrestha is an AI and full-stack software engineer in Kathmandu, Nepal. Eight years, from a React internship to leading AI product teams.',
+  head: ld({ '@type': 'ProfilePage', url: `${SITE}/about/`, dateModified: UPDATED, mainEntity: person }),
   body: `<section class="opening">
   ${dusk}
   <div class="title"><h1>From intern to team lead</h1><p>I started with JavaScript in 2017. Since then I've led AI products for companies on the other side of the world.</p><p class="go"><a class="button" href="${CV}">Read my resume</a></p></div>
 </section>
 <section class="say"><p>${words('I like owning the whole thing: the architecture, the prompts, the release, and what happens after launch.')}</p></section>
+<section class="kit brief"><h2>In short</h2><dl>${brief.map(([q, a]) => `<div><dt>${q}</dt><dd>${a}</dd></div>`).join('')}</dl></section>
 <section class="years"><h2>Experience</h2><ol>${jobs.map(([t, c, r, d]) => `<li><time>${t}</time><div><h3>${c}</h3>${r && `<p>${r}</p>`}</div>${d && `<p>${d}</p>`}</li>`).join('')}</ol></section>
 <section class="snow kit"><h2>What I work with</h2><dl>${skills.map(([n, d]) => `<div><dt>${n}</dt><dd>${d}</dd></div>`).join('')}<div><dt>Education</dt><dd>Master's in Computer Science and IT, Tribhuvan University, 2025. Bachelor's in Computer Science and IT, Samriddhi College, 2019.</dd></div></dl></section>
 ${finale}`,
@@ -336,8 +362,12 @@ ${finale}`,
 
 /* Contact */
 page({
-  path: '/contact/', cls: 'contact', title: 'Contact Gaurav Shrestha', desc: 'Email Gaurav Shrestha about AI products, mobile apps and web platforms.',
+  path: '/contact/', cls: 'contact', title: 'Contact Gaurav Shrestha | AI Engineer in Nepal', desc: 'Email or WhatsApp Gaurav Shrestha, an AI and software engineer in Kathmandu, Nepal, about AI products, mobile apps and web platforms.',
   body: `<section class="hello">${dusk}<div><h1>Tell me what you're making.</h1><a class="mail" href="mailto:${MAIL}">${MAIL}</a><p class="now"><a class="button" href="${CHAT}">Chat on WhatsApp</a> <span>+977 981-6947062</span></p><p>Or find me on <a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a> and <a href="https://github.com/gauravshresthh">GitHub</a>. I'm in Kathmandu, Nepal, and used to working across time zones.</p><p><a href="${CV}">Read my resume</a> (PDF)</p></div></section>`,
 });
 
 page({ path: '/404.html', title: 'Page not found', desc: 'This page does not exist.', body: `<section class="plain"><h1>Scene missing</h1><p>This page doesn't exist. <a href="/">Go to the start</a>.</p></section>` });
+
+/* For search engines: every page, open to all of them, AI search included */
+writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p => `<url><loc>${SITE}${p}</loc><lastmod>${UPDATED}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
