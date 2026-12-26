@@ -165,12 +165,17 @@ const poster = w => `<li><a class="poster" href="/work/${w.id}/" style="${vars(w
 
 const talk = (t, tag = 'h3') => `<article class="talk" style="${vars(t)}"><a class="play" href="https://www.loom.com/share/${t.loom}" data-loom="${t.loom}" data-name="${t.name}" aria-label="Play the ${t.name} walkthrough"><img src="/img/talk-${t.id}.webp" width="1920" height="1200" alt="" loading="lazy"><span aria-hidden="true"></span></a><${tag}>${t.name}</${tag}><p>${t.line}</p></article>`;
 
-const finale = `<section class="finale" id="contact">
-  <div class="stage">${dusk}</div>
-  <div class="flood">
-    <h2><span>Let's build </span><span>something </span><span>worth launching.</span></h2>
-    <div class="write"><a href="mailto:${MAIL}">${MAIL}</a><button type="button" data-copy="${MAIL}" hidden><span aria-live="polite">Copy email</span></button></div>
-    <p class="where"><span data-clock>Based in Kathmandu, Nepal</span><a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a><a href="https://github.com/gauravshresthh">GitHub</a></p>
+/* The closing scene. site.js pins it and plays it with the scroll; without that, only the yellow page shows. */
+const line = t => `<span>${letters(t)}</span>`;
+const lines = ["Let's build", 'something', 'worth launching.'].map(line).join('');
+const finale = `<section class="finale" aria-label="Contact"><i class="land" id="contact"></i>
+  <div class="pin">
+    <div class="sky" aria-hidden="true"><img src="/img/kathmandu.webp" srcset="/img/kathmandu-sm.webp 1400w, /img/kathmandu.webp 2358w" sizes="max(100vw,140svh)" width="2358" height="1420" alt="" loading="lazy"><canvas></canvas><p class="big">${lines}</p></div>
+    <div class="flood">
+      <h2><span class="sr">Let's build something worth launching.</span><span class="big" aria-hidden="true">${lines}</span></h2>
+      <div class="write"><a href="mailto:${MAIL}">${MAIL}</a><button type="button" data-copy="${MAIL}" hidden><span aria-live="polite">Copy email</span></button></div>
+      <p class="where"><span data-clock>Based in Kathmandu, Nepal</span><a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a><a href="https://github.com/gauravshresthh">GitHub</a></p>
+    </div>
   </div>
 </section>`;
 
