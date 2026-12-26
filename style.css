@@ -199,7 +199,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
   :root{--h:88svh}
   .shot .front{top:0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
   :root{--ly:calc(var(--h)*.333)}
-  .home .title h1{font-size:30vw;white-space:normal;line-height:.82}.home .w{display:block}
+  .home .title h1{font-size:30vw;white-space:normal;line-height:.82}.home h1 .w{display:block}
   .opening::after{inset:30% 0 0}
   .finale{--fs:min(26vw,16.5svh)}
   .duo,.years li{grid-template-columns:minmax(0,1fr)}
