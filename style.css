@@ -217,7 +217,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
   .feature .phones{width:118%;margin-inline:-9%}
   footer nav span{margin-left:0;width:100%}
 }
-@media(max-width:520px){.write{flex-wrap:wrap}.write a{flex:1 0 100%;font-size:min(6.1vw,24px)}.write button,.write .chat{flex:1 1 auto;min-width:0;padding:16px 12px;justify-content:center;border-top:2px solid var(--lamp);font-size:16px}.write button{border-left:0}.where span{flex-basis:100%}.kit dl{grid-template-columns:minmax(0,1fr)}.logo{font-size:24px}.credits div{grid-template-columns:minmax(0,1fr);gap:0;text-align:center}.credits dt{text-align:center}.credits dd{max-width:none}}
+/* email bar: two rows until all three fit side by side; one slim row on phones held sideways */
+@media(max-width:900px) and (min-height:451px){.write{flex-wrap:wrap}.write a{flex:1 0 100%;font-size:min(6.1vw,34px)}.write button,.write .chat{flex:1 1 0;min-width:max-content;padding:16px 12px;justify-content:center;border-top:2px solid var(--lamp);font-size:16px}.write button{border-left:0}}
+@media(max-height:450px){.write a{padding:12px 16px;font-size:min(19px,2.9vw)}.write button,.write .chat{min-width:0;padding:12px 14px;font-size:16px}.where{font-size:16px}.where>*{padding-block:4px}}
+@media(max-width:520px){.where span{flex-basis:100%}.kit dl{grid-template-columns:minmax(0,1fr)}.logo{font-size:24px}.credits div{grid-template-columns:minmax(0,1fr);gap:0;text-align:center}.credits dt{text-align:center}.credits dd{max-width:none}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important}.frame button{display:none}}
 
