@@ -304,7 +304,7 @@ ${tick(['AI products', 'Mobile apps', 'Web platforms', 'Backends', 'Team lead', 
 </section>
 <section class="words">
   <h2>What people say</h2>
-  <div>${quotes.map(([q, n, r, id]) => `<figure><blockquote>\u201c${q}\u201d</blockquote><figcaption><a href="https://www.linkedin.com/in/${id}/">${n}<span class="sr"> on LinkedIn</span></a><span>${r}</span></figcaption></figure>`).join('')}</div>
+  <div>${quotes.map(([q, n, r, id]) => `<figure><blockquote>\u201c${q}\u201d</blockquote><figcaption><img src="/img/people/${id.replace(/-[0-9a-z]+$/, '')}.webp" width="240" height="240" alt="" loading="lazy"><a href="https://www.linkedin.com/in/${id}/">${n}<span class="sr"> on LinkedIn</span></a><span>${r}</span></figcaption></figure>`).join('')}</div>
   <p><a class="link" href="https://www.linkedin.com/in/gauravshresthh/details/recommendations/">Read them in full on LinkedIn</a></p>
 </section>
 <section class="snow">
