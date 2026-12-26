@@ -89,7 +89,8 @@ i{font-style:normal;display:inline-block}.w{display:inline-block}
 .wall .poster{--pw:100%;padding:7%}
 
 /* The connector: phrases that rule Nepal out are struck through, one stays lit */
-.sift{--bg:#12305c;--ink:var(--snow);background:var(--bg);color:var(--ink);padding:clamp(80px,11vw,170px) var(--g)}
+.sift{background:var(--bg);color:var(--ink);padding:clamp(130px,20svh,220px) var(--g) clamp(80px,11vw,170px)}
+.sift h1{font-size:clamp(68px,9.5vw,170px);line-height:.86}
 .sift .duo{padding:0}.sift .duo>p{margin:0;font-size:20px}
 .sift ul{margin:clamp(48px,7vw,110px) 0;font:400 min(12.4vw,150px)/.98 var(--caps);text-transform:uppercase}
 .sift li{width:max-content;max-width:100%}
@@ -97,7 +98,7 @@ i{font-style:normal;display:inline-block}.w{display:inline-block}
 .sift s::after{content:"";position:absolute;left:-.06em;right:-.06em;top:.5em;height:.07em;background:var(--snow);transform-origin:left}
 .sift .yes{color:var(--lamp)}
 .sift .ask{align-items:start}
-.sift h3{font-size:clamp(34px,3.4vw,54px);margin-bottom:14px}.sift .ask p{font-size:18px}
+.sift .ask h2{font-size:clamp(34px,3.4vw,54px);margin-bottom:14px}.sift .ask p{font-size:18px}
 .sift .ask .q{font-size:clamp(22px,2vw,28px);line-height:1.35;color:var(--lamp)}
 .sift .addr{display:flex;flex-wrap:wrap;max-width:none;margin:18px 0;border:1.5px solid var(--ink)}
 .sift code{flex:1 1 300px;padding:15px 16px;font:500 16px/1.4 "Funnel Sans",sans-serif;overflow-wrap:anywhere;user-select:all}
