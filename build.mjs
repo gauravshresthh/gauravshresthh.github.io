@@ -104,7 +104,8 @@ const works = [
     credits: [['Role', 'Team Lead, Full-Stack Engineer'], ['Company', 'Milologic'], ['Moved', '890 GB of production media'], ['Built with', 'AWS S3, DigitalOcean, Docker, WordPress']],
     did: ['Planned and ran the move from AWS to DigitalOcean.', 'Kept every image and link working throughout.', 'Ran WordPress in Docker on the new servers.', 'Lowered the risk with staged syncs and checked backups.'],
     links: [['Visit Vogue Hong Kong', 'https://www.voguehk.com/zh/']],
-    stills: [],
+    main: 's/vogue', phone: 'p/vogue',
+    stills: [['s/vogue-2', "Editor's picks on the Vogue Hong Kong homepage"], ['p/vogue', 'The Vogue Hong Kong homepage on a phone'], ['s/vogue-3', 'The Vogue Hong Kong runway section']],
   },
 ];
 
@@ -135,9 +136,9 @@ const skills = [
   ['Cloud', 'AWS, Google Cloud, Azure, DigitalOcean, Vercel, Docker, Kubernetes, CI/CD', 'p/metalbox'],
 ];
 
-const SIZE = { s: [2880, 1800], 'p/afterlight': [706, 1453, '14%/6.8%'], 'p/epiphra': [1080, 2230, '0'], 'p/newtree': [904, 1924, '10%/4.7%'], 'p/artizan': [896, 1928, '9%/4.2%'], 'p/art': [1242, 2688, '4.5%/2.1%'], p: [1170, 2532] };
+const SIZE = { 's/vogue': [2912, 1560], 's/vogue-2': [2330, 1680], 's/vogue-3': [2912, 1680], 'p/vogue': [1166, 2448], s: [2880, 1800], 'p/afterlight': [706, 1453, '14%/6.8%'], 'p/epiphra': [1080, 2230, '0'], 'p/newtree': [904, 1924, '10%/4.7%'], 'p/artizan': [896, 1928, '9%/4.2%'], 'p/art': [1242, 2688, '4.5%/2.1%'], p: [1170, 2532] };
 const img = (src, alt, cls = '', eager = false) => {
-  const [w, h, r] = SIZE[src.split('-')[0]] || SIZE[src[0]], web = src[0] === 's';
+  const [w, h, r] = SIZE[src] || SIZE[src.split('-')[0]] || SIZE[src[0]], web = src[0] === 's';
   return `<img${cls ? ` class="${cls}"` : ''} src="/img/${src}.webp" srcset="/img/${src}-sm.webp ${web ? 1200 : 520}w, /img/${src}.webp ${w}w" sizes="${web ? '100vw' : '(max-width:820px) 60vw, 24vw'}" width="${w}" height="${h}" alt="${alt}"${r ? ` style="--r:${r}"` : ''}${eager ? '' : ' loading="lazy"'}>`;
 };
 /* silent demo of the product, played by site.js only while it is on screen */
@@ -158,16 +159,19 @@ const vars = w => `--bg:${w.bg};--ink:${w.ink}`;
 const media = (w, eager) => w.kind === 'phones'
   ? `<div class="phones${w.bare ? ' bare' : ''}">${w.phones.map((p, i) => i === 1 ? demo(w) : img(p, '', '', eager)).join('')}</div>`
   : w.kind === 'web' ? `<div class="screen">${demo(w)}</div>`
-  : `<p class="num" aria-label="890 GB"><span aria-hidden="true"></span></p>`;
+  : `<p class="num" aria-label="890 GB"><span aria-hidden="true"></span></p><div class="screen">${img(w.main, `The ${w.name} homepage`, '', eager)}</div>`;
 
-const poster = w => `<li><a class="poster" href="/work/${w.id}/" style="${vars(w)}"><strong>${w.name}</strong>${
-  w.kind === 'number' ? '<em>890 GB</em>' : img(w.phone, '', w.bare ? 'bare' : '')}<span>${w.line}</span></a></li>`;
+const poster = w => `<li><a class="poster" href="/work/${w.id}/" style="${vars(w)}"><strong>${w.name}</strong>${img(w.phone, '', w.bare ? 'bare' : '')}<span>${w.line}</span></a></li>`;
 
 const talk = (t, tag = 'h3') => `<article class="talk" style="${vars(t)}"><a class="play" href="https://www.loom.com/share/${t.loom}" data-loom="${t.loom}" data-name="${t.name}" aria-label="Play the ${t.name} walkthrough"><img src="/img/talk-${t.id}.webp" width="1920" height="1200" alt="" loading="lazy"><span aria-hidden="true"></span></a><${tag}>${t.name}</${tag}><p>${t.line}</p></article>`;
 
 const finale = `<section class="finale" id="contact">
   <div class="stage">${dusk}</div>
-  <div class="flood"><h2>Let's build something worth launching.</h2><a class="mail" href="mailto:${MAIL}">${MAIL}</a></div>
+  <div class="flood">
+    <h2><span>Let's build </span><span>something </span><span>worth launching.</span></h2>
+    <div class="write"><a href="mailto:${MAIL}">${MAIL}</a><button type="button" data-copy="${MAIL}" hidden><span aria-live="polite">Copy email</span></button></div>
+    <p class="where"><span data-clock>Based in Kathmandu, Nepal</span><a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a><a href="https://github.com/gauravshresthh">GitHub</a></p>
+  </div>
 </section>`;
 
 const footer = `<footer>
@@ -225,7 +229,7 @@ page({
   <div class="title">
     <h1><span class="sr">Gaurav Shrestha</span><span aria-hidden="true">${letters('Gaurav Shrestha')}</span></h1>
     <p>Software engineer and team lead. I build AI-powered apps, from first idea to launch.</p>
-    <a class="button" href="/work/">See the work</a>
+    <p class="go"><a class="button" href="/work/">See the work</a><a class="link" href="#showreel">Watch the reel</a></p>
   </div>
 </section>
 ${tick(['AI products', 'Mobile apps', 'Web platforms', 'Backends', 'Team lead', 'Kathmandu, Nepal'])}
@@ -239,6 +243,10 @@ ${tick(['AI products', 'Mobile apps', 'Web platforms', 'Backends', 'Team lead', 
 <section class="strip" id="work">
   <div class="stage"><div class="head"><h2>Featured work</h2><a href="/work/">All projects</a></div>
   <ul class="track">${works.map(poster).join('')}</ul></div>
+</section>
+<section class="talks one showreel" id="showreel">
+  <h2>Watch the reel</h2>
+  <article class="talk"><a class="play" href="/video/showreel.mp4" data-video aria-label="Play the reel: nine products in 55 seconds, no sound"><img src="/img/showreel.webp" width="1920" height="1080" alt="" loading="lazy"><span aria-hidden="true"></span></a><p>Nine products I've worked on, in 55 seconds. No sound needed.</p></article>
 </section>
 <section class="talks" id="walkthroughs">
   <div class="duo"><h2>Hear me explain it</h2><p>Two five-minute recordings where I demo a product and talk through how it works.</p></div>

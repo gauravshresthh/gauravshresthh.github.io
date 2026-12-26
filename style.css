@@ -84,7 +84,6 @@ i{font-style:normal;display:inline-block}.w{display:inline-block}
 .poster strong{font:400 25cqw/.84 var(--caps);text-transform:uppercase;transition:translate .5s cubic-bezier(.2,.7,.2,1)}
 .poster span{position:absolute;inset:auto 0 0;padding:44px 7cqw 6cqw;font-size:max(15px,4.6cqw);line-height:1.35;font-weight:500;background:linear-gradient(transparent,var(--bg) 42%)}
 .poster img{width:66%;margin:7% auto 0;border-radius:7cqw;border:1.3cqw solid #17191d;transition:scale .7s cubic-bezier(.2,.7,.2,1),translate .7s cubic-bezier(.2,.7,.2,1)}
-.poster em{font:400 47cqw/.8 var(--caps);margin-top:5cqw;word-spacing:100vw}
 .poster:hover img{scale:1.07;translate:0 -3%}.poster:hover strong{translate:0 -4%}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(14px,1.8vw,30px);padding:0 var(--g) clamp(90px,12vw,170px)}
 .wall .poster{--pw:100%;padding:7%}
@@ -102,6 +101,8 @@ i{font-style:normal;display:inline-block}.w{display:inline-block}
 .talk h3,.talk h1{margin-top:22px;font-size:clamp(36px,4.2vw,68px);line-height:.95}
 .talk p{margin-top:10px;max-width:38em;color:var(--haze)}
 .one .talk{width:min(100%,1100px,calc(72svh*1.6));margin-inline:auto}.one h2+.talk{margin-top:clamp(28px,4vw,56px)}.one h2{text-align:center}.one .talk h3{display:none}
+.showreel{padding-bottom:0}.showreel .talk{width:min(100%,1320px,calc(80svh*1.7778))}.showreel .play,.showreel video{display:block;width:100%;aspect-ratio:1.7778}.showreel .talk p{margin:20px auto 0;text-align:center}
+.title .go{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 28px;margin-top:0}
 .first{padding-top:clamp(110px,16svh,150px)}.first .talk h1{font-size:clamp(48px,7vw,110px)}
 .go{display:flex;gap:28px;align-items:center;width:min(100%,1100px,calc(72svh*1.6));margin:26px auto 0}
 .craft{position:relative;padding:clamp(40px,6vw,90px) var(--g) clamp(100px,13vw,190px)}
@@ -123,8 +124,16 @@ i{font-style:normal;display:inline-block}.w{display:inline-block}
 /* Finale: the camera goes into the lamp */
 .finale{background:var(--lamp)}
 .finale .stage{position:relative;height:100svh;overflow:hidden}
-.flood{background:var(--lamp);color:var(--dark);min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;gap:28px;padding:80px var(--g)}
-.flood h2{font-size:clamp(60px,10.5vw,190px);line-height:.86;max-width:9.5em}
+.flood{--fs:min(15.6vw,24.5svh);background:var(--lamp);color:var(--dark);min-height:100svh;display:grid;grid-template-rows:1fr auto auto;gap:clamp(14px,2.4svh,24px);padding:clamp(28px,5svh,56px) var(--g) clamp(20px,3svh,32px)}
+.flood h2{font-size:var(--fs);line-height:.84;text-wrap:wrap}.flood h2 span{display:block}
+.write{display:flex;background:var(--night);color:var(--lamp);align-self:end}
+.write a{flex:1;padding:clamp(18px,3.2svh,34px) clamp(18px,2.4vw,40px);font-size:clamp(19px,3.7vw,60px);line-height:1.1;font-weight:600;letter-spacing:-.02em;text-decoration:none;transition:background .25s,color .25s}
+.write a:hover{background:var(--snow);color:var(--night)}
+.write button{flex:none;min-width:9.5em;padding:16px clamp(18px,2.4vw,40px);border:0;border-left:2px solid var(--lamp);background:none;color:inherit;font:600 clamp(17px,1.4vw,21px)/1.2 "Funnel Sans",system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.write button:hover{background:var(--snow);color:var(--night)}.write button[hidden]{display:none}
+.write :focus-visible{outline-offset:-7px}
+.where{display:flex;flex-wrap:wrap;gap:0 32px;font-weight:600;font-size:18px}.where>*{padding-block:9px}.where span{margin-right:auto}.where a{text-decoration-thickness:2px}.where a:hover{text-decoration-thickness:4px}
+.flood :focus-visible{outline-color:var(--night)}.flood .write :focus-visible{outline-color:var(--lamp)}
 .mail{font-size:clamp(20px,2.6vw,38px);font-weight:600;text-decoration-thickness:2px;padding-block:8px}.mail:hover{text-decoration-thickness:5px}
 
 /* Footer */
@@ -143,7 +152,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
 .feature.long h1{font-size:min(15vw,34svh);white-space:nowrap}
 .feature>p:not(.num){margin:18px auto 0;font-size:clamp(18px,1.7vw,24px);line-height:1.45;max-width:30em}
 .feature .screen{margin:clamp(32px,5svh,60px) auto 0;width:min(100%,1240px);perspective:1400px}
-.feature .screen video{box-shadow:0 40px 90px -30px #0009}
+.feature .num+.screen{margin-top:clamp(40px,7svh,80px)}
+.feature .screen :is(img,video){box-shadow:0 40px 90px -30px #0009}
 .feature .phones{margin:clamp(28px,4svh,50px) auto 0;width:min(100%,960px)}
 .num{font:400 min(38vw,66svh)/.8 var(--caps);margin-top:5svh;white-space:nowrap}
 @property --n{syntax:"<integer>";inherits:true;initial-value:890}
@@ -183,6 +193,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
   :root{--ly:calc(var(--h)*.333)}
   .home .title h1{font-size:30vw;white-space:normal;line-height:.82}.home .w{display:block}
   .opening::after{inset:30% 0 0}
+  .flood{--fs:min(26vw,16.5svh)}
   .duo,.years li{grid-template-columns:minmax(0,1fr)}
   .pair{grid-template-columns:minmax(0,1fr)}
   .craft ul{width:auto}.craft li{grid-template-columns:minmax(0,1fr)}.craft img{display:none}
@@ -193,7 +204,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
   .feature .phones{width:118%;margin-inline:-9%}
   footer nav span{margin-left:0;width:100%}
 }
-@media(max-width:520px){.kit dl{grid-template-columns:minmax(0,1fr)}.logo{font-size:24px}.frame figcaption{bottom:86px}.credits div{grid-template-columns:minmax(0,1fr);gap:0;text-align:center}.credits dt{text-align:center}.credits dd{max-width:none}}
+@media(max-width:520px){.write{flex-direction:column}.write a{font-size:min(6.1vw,24px)}.write button{border:0;border-top:2px solid var(--lamp);text-align:left}.where span{flex-basis:100%}.kit dl{grid-template-columns:minmax(0,1fr)}.logo{font-size:24px}.frame figcaption{bottom:86px}.credits div{grid-template-columns:minmax(0,1fr);gap:0;text-align:center}.credits dt{text-align:center}.credits dd{max-width:none}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important}.frame button{display:none}}
 
@@ -254,7 +265,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
     @keyframes rise{from{opacity:.1;transform:translateY(54px)}}
 
     .feature{view-timeline:--f}
-    .feature .screen video{animation:flat linear both;animation-timeline:--f;animation-range:contain 0% exit 60%}
+    .feature .screen :is(img,video){animation:flat linear both;animation-timeline:--f;animation-range:contain 0% exit 60%}
     @keyframes flat{from{transform:rotateX(24deg) scale(.93)}to{transform:none}}
     .feature .phones>*{animation:up linear both;animation-timeline:--f;animation-range:exit 0% exit 100%}
     .feature .phones>:nth-child(2){--u:-16%}@keyframes up{to{translate:0 var(--u,-5%)}}
@@ -264,7 +275,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
     .finale{height:300svh;view-timeline:--end;background:none}
     .finale .stage,.flood{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden}
     .flood{margin-top:-100svh;animation:flood linear both;animation-timeline:--end;animation-range:contain 25% contain 78%}
-    .flood>*{animation:words linear both;animation-timeline:--end;animation-range:contain 56% contain 76%}@keyframes words{from{opacity:0}}
+    .flood h2 span,.write,.where{animation:words linear both;animation-timeline:--end;animation-range:contain var(--s,52%) contain calc(var(--s,52%) + 16%)}
+    .flood h2 span:nth-child(2){--s:56%}.flood h2 span:nth-child(3){--s:60%}.write{--s:66%}.where{--s:70%}
+    @keyframes words{from{opacity:0;translate:0 60px}}
     .finale .shot{transform-origin:var(--lx) var(--ly);animation:zoom ease-in both;animation-timeline:--end;animation-range:contain 0% contain 70%}
     @keyframes zoom{to{transform:scale(9)}}
     @keyframes flood{from{clip-path:circle(0 at var(--lx) var(--ly))}45%{clip-path:circle(22vmax at var(--lx) var(--ly))}to{clip-path:circle(150vmax at var(--lx) var(--ly))}}
