@@ -7,7 +7,8 @@ if (reel) {
   let seen = false, held = false, last;
   const sync = () => {
     const on = figs.filter(f => getComputedStyle(f).opacity === '1').pop();
-    figs.forEach(f => { const v = f.querySelector('video'); if (f === on && f !== last) v.currentTime = 0; go(v, f === on && seen && !held && !still); });
+    figs.forEach(f => { const v = [...f.querySelectorAll('video')].find(v => v.offsetParent); // the one this screen size shows
+      f.querySelectorAll('video').forEach(o => o !== v && o.pause()); if (f === on && f !== last) v.currentTime = 0; go(v, f === on && seen && !held && !still); });
     last = on;
   };
   new IntersectionObserver(e => { seen = e[0].isIntersecting; sync(); }).observe(frame);

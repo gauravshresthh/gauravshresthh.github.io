@@ -1,5 +1,9 @@
 // Generates every page of the site. Run: node build.mjs
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+// a new address for each version, so a page never runs with an older copy of its styles or scripts
+const fresh = f => `/${f}?v=${createHash('md5').update(readFileSync(f)).digest('hex').slice(0, 8)}`;
 
 const SITE = 'https://gauravshresthh.github.io';
 const MAIL = 'gauravshresthh@gmail.com';
@@ -160,6 +164,8 @@ const demo = w => {
   const [x, y] = PHONE[w.id] || [1920, 1200];
   return `<video width="${x}" height="${y}" poster="/video/${w.id}.webp" muted loop playsinline preload="none" aria-label="Demo of ${w.name}"${RADIUS[w.id] ? ` style="--r:${RADIUS[w.id]}"` : ''}>${PHONE[w.id] ? '' : `<source src="/video/${w.id}-sm.mp4" type="video/mp4" media="(max-width:820px)">`}<source src="/video/${w.id}.mp4" type="video/mp4"></video>`;
 };
+/* websites, recorded at phone size: the reel shows these on phones */
+const pocket = w => w.kind === 'web' ? `<div class="phones pocket"><video width="780" height="1688" poster="/video/${w.id}-m.webp" muted loop playsinline preload="none" aria-label="Demo of ${w.name} on a phone"><source src="/video/${w.id}-m.mp4" type="video/mp4"></video></div>` : '';
 const words = t => t.split(' ').map((w, i, a) => `<span style="--i:${(i / a.length).toFixed(3)}">${w}</span>`).join(' ');
 const letters = t => t.split(' ').map(w => `<span class="w">${[...w].map(c => `<i>${c}</i>`).join('')}</span>`).join(' ');
 const tick = a => { const r = a.map(x => `<li>${x}</li>`).join(''); return `<div class="tick"><ul>${r}</ul><ul aria-hidden="true">${r}</ul></div>`; };
@@ -217,8 +223,8 @@ const page = ({ path, title, desc, body, cls = '', style = '', head = '', share 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;600&family=League+Gothic&display=swap">
-<link rel="stylesheet" href="/style.css">
-<script src="/site.js" defer></script>
+<link rel="stylesheet" href="${fresh('style.css')}">
+<script src="${fresh('site.js')}" defer></script>
 ${head}</head>
 <body${cls ? ` class="${cls}"` : ''}${style ? ` style="${style}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -253,7 +259,7 @@ ${tick(['AI products', 'Mobile apps', 'Web platforms', 'Backends', 'Team lead', 
 <section class="say"><p>${words('For more than eight years I have led small teams and shipped products people talk to, shop with and get hired through.')}</p></section>
 <section class="reel" aria-label="Product reel">
   <div class="stage"><div class="frame">
-    ${works.filter(w => w.kind !== 'number').map((w, i) => `<figure style="--n:${i};${vars(w)}">${media(w)}<figcaption>${w.name}</figcaption></figure>`).join('\n    ')}
+    ${works.filter(w => w.kind !== 'number').map((w, i) => `<figure style="--n:${i};${vars(w)}">${media(w)}${pocket(w)}<figcaption>${w.name}</figcaption></figure>`).join('\n    ')}
     <button id="reel" type="button" aria-pressed="false">Pause</button>
   </div></div>
 </section>
@@ -331,7 +337,7 @@ ${finale}`,
 /* Contact */
 page({
   path: '/contact/', cls: 'contact', title: 'Contact Gaurav Shrestha', desc: 'Email Gaurav Shrestha about AI products, mobile apps and web platforms.',
-  body: `<section class="hello">${dusk}<div><h1>Tell me what you're making.</h1><a class="mail" href="mailto:${MAIL}">${MAIL}</a><p class="now"><a class="button" href="${CHAT}">Chat on WhatsApp</a><span>+977 981-6947062</span></p><p>Or find me on <a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a> and <a href="https://github.com/gauravshresthh">GitHub</a>. I'm in Kathmandu, Nepal, and used to working across time zones.</p><p><a href="${CV}">Read my resume</a> (PDF)</p></div></section>`,
+  body: `<section class="hello">${dusk}<div><h1>Tell me what you're making.</h1><a class="mail" href="mailto:${MAIL}">${MAIL}</a><p class="now"><a class="button" href="${CHAT}">Chat on WhatsApp</a> <span>+977 981-6947062</span></p><p>Or find me on <a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a> and <a href="https://github.com/gauravshresthh">GitHub</a>. I'm in Kathmandu, Nepal, and used to working across time zones.</p><p><a href="${CV}">Read my resume</a> (PDF)</p></div></section>`,
 });
 
 page({ path: '/404.html', title: 'Page not found', desc: 'This page does not exist.', body: `<section class="plain"><h1>Scene missing</h1><p>This page doesn't exist. <a href="/">Go to the start</a>.</p></section>` });

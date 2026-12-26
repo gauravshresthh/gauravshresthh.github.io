@@ -68,7 +68,7 @@ i{font-style:normal;display:inline-block}.w{display:inline-block}
 .frame figure{position:absolute;inset:0;background:var(--bg);color:var(--ink);display:grid;justify-items:center;align-items:start;overflow:hidden;opacity:0}
 .frame figure:first-child{opacity:1}
 .frame .screen{width:100%;height:100%}.frame .screen video{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:0}
-.frame .phones{width:min(76vw,125svh);padding-top:9svh}
+.frame .phones{width:min(76vw,125svh);padding-top:9svh}.frame .pocket{display:none}
 .frame figcaption{position:absolute;left:0;bottom:0;padding:.3em var(--g) .22em;font:400 clamp(48px,8vw,130px)/.9 var(--caps);text-transform:uppercase;background:var(--bg)}
 .frame button{position:absolute;right:var(--g);bottom:26px;min-height:44px;padding:0 20px;font:600 16px "Funnel Sans",sans-serif;color:#fff;background:#090d12;border:1.5px solid #fff;cursor:pointer}
 
@@ -192,9 +192,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
 /* Contact */
 .hello{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden}
 .hello::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#090d12 8%,#090d12cc 45%,transparent 85%)}
-.hello>div:last-child{position:relative;z-index:1;padding:0 var(--g) 9svh}
-.hello h1{font-size:clamp(72px,13vw,230px);max-width:7em}
-.hello .mail{display:inline-block;margin-top:24px;color:var(--lamp)}.hello p{margin-top:14px;max-width:38em}.hello .now{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px}
+.hello>div:last-child{position:relative;z-index:1;padding:96px var(--g) 9svh}
+.hello h1{font-size:clamp(min(72px,18vw),13vw,230px);max-width:7em}
+.hello .mail{display:inline-block;margin-top:24px;color:var(--lamp)}.hello p{margin-top:14px;max-width:38em}.hello .now{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:26px 0 24px}
 
 @media(max-width:820px){
   :root{--h:88svh}
@@ -207,13 +207,17 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
   .pair{grid-template-columns:minmax(0,1fr)}
   .craft ul{width:auto}.craft li{grid-template-columns:minmax(0,1fr)}.craft img{display:none}
   .kit dl{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .frame figure{align-items:center;grid-template-columns:100%}.frame .phones{width:165vw;padding:0 0 12svh}
+  /* the reel on phones: one whole phone per product, with its name and the pause button underneath */
+  .frame figure{grid-template-columns:100%}.frame .screen,.frame .phones>img{display:none}
+  .frame .phones,.frame .pocket{display:flex;justify-content:center;align-items:center;gap:0;width:100%;height:calc(100svh - 104px);padding:3svh 0 0}
+  .frame .phones video{width:auto;height:auto;max-width:82vw;max-height:100%}
+  .frame .pocket video{box-sizing:border-box;border:7px solid #05070a;outline:1.5px solid #3b3b46;border-radius:clamp(30px,9vw,44px);background:#05070a}
+  .frame figcaption{bottom:26px;padding:0 var(--g);font-size:min(46px,11.6vw);line-height:44px;background:none}
   .feature.long h1{white-space:normal;font-size:27vw}
-  .frame .screen video{object-position:50% 0}
   .feature .phones{width:118%;margin-inline:-9%}
   footer nav span{margin-left:0;width:100%}
 }
-@media(max-width:520px){.write{flex-wrap:wrap}.write a{flex:1 0 100%;font-size:min(6.1vw,24px)}.write button,.write .chat{flex:1 1 auto;min-width:0;padding:16px 12px;justify-content:center;border-top:2px solid var(--lamp);font-size:16px}.write button{border-left:0}.where span{flex-basis:100%}.kit dl{grid-template-columns:minmax(0,1fr)}.logo{font-size:24px}.frame figcaption{bottom:86px}.credits div{grid-template-columns:minmax(0,1fr);gap:0;text-align:center}.credits dt{text-align:center}.credits dd{max-width:none}}
+@media(max-width:520px){.write{flex-wrap:wrap}.write a{flex:1 0 100%;font-size:min(6.1vw,24px)}.write button,.write .chat{flex:1 1 auto;min-width:0;padding:16px 12px;justify-content:center;border-top:2px solid var(--lamp);font-size:16px}.write button{border-left:0}.where span{flex-basis:100%}.kit dl{grid-template-columns:minmax(0,1fr)}.logo{font-size:24px}.credits div{grid-template-columns:minmax(0,1fr);gap:0;text-align:center}.credits dt{text-align:center}.credits dd{max-width:none}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important}.frame button{display:none}}
 
@@ -263,6 +267,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
     .reel .stage{position:sticky;top:0;height:100svh}
     .frame{height:100svh;animation:widen linear both;animation-timeline:--reel;animation-range:entry 30% contain 55%}
     @keyframes widen{from{clip-path:inset(24% 27%)}to{clip-path:inset(0)}}
+    @media(max-width:820px){
+      @keyframes widen{from{clip-path:inset(9% 13% 16% round 40px)}to{clip-path:inset(0 round 0px)}}
+      .frame figcaption,.frame button{animation:name linear both;animation-timeline:--reel;animation-range:contain 25% contain 50%}
+      @keyframes name{from{opacity:0}}
+    }
 
     .strip{height:calc(100svh + var(--run,220vw));padding-block:0;view-timeline:--strip}
     .strip .stage{position:sticky;top:0;height:100svh;overflow:clip;display:flex;flex-direction:column;justify-content:center}
