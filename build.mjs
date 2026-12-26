@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 
 const SITE = 'https://gauravshresthh.github.io';
 const MAIL = 'gauravshresthh@gmail.com';
+const CHAT = `https://wa.me/9779816947062?text=${encodeURIComponent('Hi Gaurav, I saw your portfolio.')}`;
 const CV = '/gaurav-shrestha-resume.pdf'; // public copy, without a phone number
 
 const works = [
@@ -184,7 +185,7 @@ const finale = `<section class="finale" aria-label="Contact"><i class="land" id=
     <div class="sky" aria-hidden="true"><img src="/img/kathmandu.webp" srcset="/img/kathmandu-sm.webp 1400w, /img/kathmandu.webp 2358w" sizes="max(100vw,140svh)" width="2358" height="1420" alt="" loading="lazy"><canvas></canvas><p class="big">${lines}</p></div>
     <div class="flood">
       <h2><span class="sr">Let's build something worth launching.</span><span class="big" aria-hidden="true">${lines}</span></h2>
-      <div class="write"><a href="mailto:${MAIL}">${MAIL}</a><button type="button" data-copy="${MAIL}" hidden><span aria-live="polite">Copy email</span></button></div>
+      <div class="write"><a href="mailto:${MAIL}">${MAIL}</a><button type="button" data-copy="${MAIL}" hidden><span aria-live="polite">Copy email</span></button><a class="chat" href="${CHAT}">Chat on WhatsApp</a></div>
       <p class="where"><span data-clock>Based in Kathmandu, Nepal</span><a href="${CV}">Resume</a><a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a><a href="https://github.com/gauravshresthh">GitHub</a></p>
     </div>
   </div>
@@ -330,7 +331,7 @@ ${finale}`,
 /* Contact */
 page({
   path: '/contact/', cls: 'contact', title: 'Contact Gaurav Shrestha', desc: 'Email Gaurav Shrestha about AI products, mobile apps and web platforms.',
-  body: `<section class="hello">${dusk}<div><h1>Tell me what you're making.</h1><a class="mail" href="mailto:${MAIL}">${MAIL}</a><p>Or find me on <a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a> and <a href="https://github.com/gauravshresthh">GitHub</a>. I'm in Kathmandu, Nepal, and used to working across time zones.</p><p><a href="${CV}">Read my resume</a> (PDF)</p></div></section>`,
+  body: `<section class="hello">${dusk}<div><h1>Tell me what you're making.</h1><a class="mail" href="mailto:${MAIL}">${MAIL}</a><p class="now"><a class="button" href="${CHAT}">Chat on WhatsApp</a><span>+977 981-6947062</span></p><p>Or find me on <a href="https://www.linkedin.com/in/gauravshresthh">LinkedIn</a> and <a href="https://github.com/gauravshresthh">GitHub</a>. I'm in Kathmandu, Nepal, and used to working across time zones.</p><p><a href="${CV}">Read my resume</a> (PDF)</p></div></section>`,
 });
 
 page({ path: '/404.html', title: 'Page not found', desc: 'This page does not exist.', body: `<section class="plain"><h1>Scene missing</h1><p>This page doesn't exist. <a href="/">Go to the start</a>.</p></section>` });
