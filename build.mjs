@@ -292,7 +292,7 @@ ${tick(['AI products', 'Mobile apps', 'Web platforms', 'Backends', 'Team lead', 
 </section>
 <section class="talks one showreel" id="showreel">
   <h2>Watch the reel</h2>
-  <article class="talk"><a class="play" href="/video/showreel.mp4" data-video aria-label="Play the reel: nine products in 55 seconds, no sound"><img src="/img/showreel.webp" width="1920" height="1080" alt="" loading="lazy"><span aria-hidden="true"></span></a><p>Nine products I've worked on, in 55 seconds. No sound needed.</p></article>
+  <article class="talk"><a class="play" href="/video/showreel.mp4" data-video aria-label="Play the reel: nine products in 55 seconds, with music"><img src="/img/showreel.webp" width="1920" height="1080" alt="" loading="lazy"><span aria-hidden="true"></span></a><p>Nine products I've worked on, in 55 seconds, with music.</p></article>
 </section>
 <section class="talks" id="walkthroughs">
   <div class="duo"><h2>Hear me explain it</h2><p>Two five-minute recordings where I demo a product and talk through how it works.</p></div>

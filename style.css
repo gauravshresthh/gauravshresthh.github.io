@@ -101,6 +101,11 @@ i{font-style:normal;display:inline-block}.w{display:inline-block}
 .talk h3,.talk h1{margin-top:22px;font-size:clamp(36px,4.2vw,68px);line-height:.95}
 .talk p{margin-top:10px;max-width:38em;color:var(--haze)}
 .one .talk{width:min(100%,1100px,calc(72svh*1.6));margin-inline:auto}.one h2+.talk{margin-top:clamp(28px,4vw,56px)}.one h2{text-align:center}.one .talk h3{display:none}
+.sound{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin:0;padding:0;font:500 1em "Funnel Sans",sans-serif;color:inherit;background:none;border:0;cursor:pointer}
+.sound .waves{display:none}.sound[aria-pressed=true]{color:var(--lamp)}.sound[aria-pressed=true] .waves{display:inline}.sound[aria-pressed=true] .off{display:none}
+.sound:hover span{text-decoration:underline;text-decoration-thickness:2px}
+.frame .music{right:calc(var(--g) + 104px)}
+.player .music{display:block;margin:20px auto 0;min-height:44px;padding:0 20px;font:600 16px "Funnel Sans",sans-serif;color:#fff;background:#090d12;border:1.5px solid #fff;cursor:pointer}
 .showreel{padding-bottom:0}.showreel .talk{width:min(100%,1320px,calc(80svh*1.7778))}.showreel .play,.showreel video{display:block;width:100%;aspect-ratio:1.7778}.showreel .talk p{margin:20px auto 0;text-align:center}
 .title .go{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 28px;margin-top:0}
 .first{padding-top:clamp(110px,16svh,150px)}.first .talk h1{font-size:clamp(48px,7vw,110px)}
@@ -217,13 +222,23 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
   .kit dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   /* the reel on phones: one whole phone per product, with its name and the pause button underneath */
   .frame figure{grid-template-columns:100%}.frame .screen,.frame .phones>img{display:none}
-  .frame .phones,.frame .pocket{display:flex;justify-content:center;align-items:center;gap:0;width:100%;height:calc(100svh - 104px);padding:3svh 0 0}
+  .frame .phones,.frame .pocket{display:flex;justify-content:center;align-items:center;gap:0;width:100%;height:calc(100svh - 132px);padding:3svh 0 0}
   .frame .phones video{width:auto;height:auto;max-width:82vw;max-height:100%}
   .frame .pocket video{box-sizing:border-box;border:7px solid #05070a;outline:1.5px solid #3b3b46;border-radius:clamp(30px,9vw,44px);background:#05070a}
   .frame figcaption{bottom:26px;padding:0 var(--g);font-size:min(46px,11.6vw);line-height:44px;background:none}
   .feature.long h1{white-space:normal;font-size:27vw}
   .feature .phones{width:118%;margin-inline:-9%}
   footer nav span{margin-left:0;width:100%}
+}
+@media(max-width:560px){.sound span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sound{min-width:44px;justify-content:center}.bar nav{gap:14px}.frame .music{right:var(--g);bottom:78px}}
+/* the reel on wider screens: every recording whole, never cropped, with its name and the buttons in a strip below */
+@media(min-width:821px){
+  .frame{container-type:size;--strip:clamp(70px,13cqh,112px)}
+  .frame figure{--strip:clamp(70px,13cqh,112px);place-items:center;padding-bottom:var(--strip);box-sizing:border-box}
+  .frame .screen{width:min(100cqw,(100cqh - var(--strip))*1.6);height:auto}.frame .screen video{height:auto;aspect-ratio:1.6;object-fit:contain}
+  .frame .phones{width:min(76cqw,(100cqh - var(--strip))*1.24);padding-top:0;gap:2.4cqh}
+  .frame figcaption{display:flex;align-items:center;box-sizing:border-box;height:var(--strip);padding-block:.1em 0;font-size:min(7vw,calc(var(--strip)*.82))}
+  .frame button{bottom:calc((clamp(70px,13cqh,112px) - 44px)/2)}
 }
 /* email bar: two rows until all three fit side by side; one slim row on phones held sideways */
 @media(max-width:900px) and (min-height:451px){.write{flex-wrap:wrap}.write a{flex:1 0 100%;font-size:min(6.1vw,34px)}.write button,.write .chat{flex:1 1 0;min-width:max-content;padding:16px 12px;justify-content:center;border-top:2px solid var(--lamp);font-size:16px}.write button{border-left:0}}
@@ -234,6 +249,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
 
 /* Motion */
 @media(prefers-reduced-motion:no-preference){
+  .sound[aria-pressed=true] .waves path{animation:hum .8s ease-in-out infinite alternate}.sound .waves path+path{animation-delay:-.4s!important}@keyframes hum{from{opacity:.25}}
   @view-transition{navigation:auto}
   ::view-transition-old(root){animation:out .35s ease-in both}
   ::view-transition-new(root){animation:open .9s .3s cubic-bezier(.7,0,.15,1) both}
@@ -257,11 +273,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
   @keyframes lift{from{clip-path:inset(0)}to{clip-path:inset(0 0 100%);visibility:hidden}}
 
   .frame figure,.frame figure:first-child{animation:cut 40s calc(var(--n)*4s) infinite both}
-  .frame figure>div{animation:drift 40s calc(var(--n)*4s) linear infinite both}
   @keyframes cut{0%,10%{opacity:1}10.1%,100%{opacity:0}}
-  @keyframes drift{0%{transform:scale(1)}12%,100%{transform:scale(1.09)}}
   .frame figure:not(:first-child){animation-fill-mode:none}
-  .paused figure,.paused figure>div{animation-play-state:paused!important}
+  .paused figure{animation-play-state:paused!important}
 
   .feature h1{animation:letter 1s .25s cubic-bezier(.2,.7,.2,1) both}
   .feature>p,.feature>div{animation:letter 1.1s .5s cubic-bezier(.2,.7,.2,1) both}

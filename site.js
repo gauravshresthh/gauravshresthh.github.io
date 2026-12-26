@@ -1,6 +1,49 @@
 // Plays only the demo on screen. The reel cuts every 4s, so its demo restarts with each cut.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const go = (v, on) => on ? v.play().catch(() => {}) : v.pause();
+// Sound. Off until someone turns it on. Effects are made here with Web Audio; the music is two files.
+const sound = (() => {
+  const AC = window.AudioContext || window.webkitAudioContext, on = () => root.dataset.sound === 'on', root = document.documentElement, subs = [];
+  if (!AC) return { on: () => false, play() {}, watch() {}, set() {}, ready: false };
+  try { root.dataset.sound = localStorage.sound === 'on' ? 'on' : 'off'; } catch { root.dataset.sound = 'off'; }
+  let ac, fx, hiss, last = 0;
+  const wake = () => {
+    if (!ac) {
+      ac = new AC(); fx = ac.createGain(); fx.gain.value = .5; fx.connect(ac.destination);
+      hiss = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ac.state !== 'running') ac.resume().then(() => subs.forEach(f => f())).catch(() => {});
+    return ac;
+  };
+  const env = (t, peak, len, rise = .004) => { const g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + rise); g.gain.exponentialRampToValueAtTime(.0001, t + len); g.connect(fx); return g; };
+  const tone = (from, to, len, peak, type = 'sine', wait = 0, rise) => { const t = ac.currentTime + wait, o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t + len); o.connect(env(t, peak, len, rise)); o.start(t); o.stop(t + len + .02); };
+  const air = (from, to, len, peak, rise) => { const t = ac.currentTime, n = ac.createBufferSource(), b = ac.createBiquadFilter(); n.buffer = hiss; n.loop = true; b.type = 'bandpass'; b.Q.value = 1.1; b.frequency.setValueAtTime(from, t); b.frequency.exponentialRampToValueAtTime(to, t + len); n.connect(b).connect(env(t, peak, len, rise)); n.start(t); n.stop(t + len + .02); };
+  const kit = {
+    tick: () => tone(1500, 1150, .045, .07, 'triangle'),
+    pop: () => { tone(300, 640, .09, .3); tone(1200, 1700, .05, .06, 'triangle', .03); },
+    chime: () => [659, 988, 1319].forEach((f, i) => tone(f, f, .5, .14, 'triangle', i * .075)),
+    swish: () => air(500, 2600, .42, .16, .2),
+    rise: () => { air(260, 5200, 1.1, .2, .8); tone(150, 760, 1.05, .09, 'sine', 0, .7); },
+    bloom: () => { [392, 494, 587, 784, 988].forEach((f, i) => tone(f, f, 1.7, .1, 'triangle', i * .06)); tone(110, 55, .7, .4); },
+  };
+  return {
+    ready: true, on, wake, watch: f => subs.push(f),
+    set(v) { root.dataset.sound = v ? 'on' : 'off'; try { localStorage.sound = v ? 'on' : 'off'; } catch {} if (v) wake(); subs.forEach(f => f()); if (v) kit.chime(); },
+    play(name) { if (!on() || !ac || ac.state !== 'running' || document.hidden) return; const n = performance.now(); if (name === 'tick' && n - last < 60) return; last = n; kit[name](); },
+  };
+})();
+if (sound.ready) {
+  const b = document.createElement('button'), tell = () => { const v = sound.on(); b.setAttribute('aria-pressed', v); b.title = v ? 'Turn sound off' : 'Turn sound on'; };
+  b.type = 'button'; b.className = 'sound'; b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><g class="waves"><path d="M15.500 9.200a4 4 0 0 1 0 5.600"/><path d="M18.300 6.500a8 8 0 0 1 0 11"/></g><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg><span>Sound</span>';
+  b.onclick = () => sound.set(!sound.on());
+  sound.watch(tell); tell(); document.querySelector('.bar nav').append(b);
+  // browsers only allow sound after a click or key press
+  ['pointerdown', 'keydown'].forEach(k => addEventListener(k, () => sound.on() && sound.wake()));
+  const hit = 'a,button';
+  if (matchMedia('(hover:hover)').matches) document.addEventListener('pointerover', e => { const a = e.target.closest?.(hit); if (a && !a.contains(e.relatedTarget)) sound.play('tick'); });
+  document.addEventListener('pointerdown', e => { const a = e.target.closest?.(hit); if (a && !a.matches('.sound,.music')) sound.play('pop'); });
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.boundingClientRect.top > 80) sound.play('swish'); }), { threshold: .9 }); document.querySelectorAll('main h2').forEach(h => h.closest('.finale') || io.observe(h)); }
+}
 const reel = document.getElementById('reel');
 if (reel) {
   const frame = reel.parentNode, figs = [...frame.querySelectorAll('figure')];
@@ -14,6 +57,25 @@ if (reel) {
   new IntersectionObserver(e => { seen = e[0].isIntersecting; sync(); }).observe(frame);
   frame.addEventListener('animationstart', sync);
   setInterval(() => seen && !held && sync(), 200);
+  if (sound.ready) {
+    // music for the demos: a 40 second loop in step with the 40 second cut, so every cut lands on the beat
+    const b = document.createElement('button'); let quiet = false, tune, load, src, vol;
+    const stop = () => { if (!src) return; const t = sound.wake().currentTime, s = src; vol.gain.cancelScheduledValues(t); vol.gain.setValueAtTime(vol.gain.value, t); vol.gain.linearRampToValueAtTime(0, t + .5); s.stop(t + .55); src = null; };
+    const music = async () => {
+      const want = () => seen && !held && !quiet && sound.on() && !document.hidden && !document.querySelector('.showreel.sounding');
+      const v = sound.on() && !quiet; b.textContent = v ? 'Mute music' : 'Play music'; b.setAttribute('aria-pressed', v);
+      if (!want()) return stop();
+      const ac = sound.wake(); if (src || ac.state !== 'running') return;
+      try { load ??= fetch('/audio/demos.m4a').then(r => r.arrayBuffer()).then(d => ac.decodeAudioData(d)); tune = await load; } catch { load = null; return; }
+      if (src || !want()) return;
+      const cut = figs[0].getAnimations().find(a => a.animationName === 'cut'), t = ac.currentTime;
+      src = ac.createBufferSource(); vol = ac.createGain(); src.buffer = tune; src.loop = true; src.loopStart = .1; src.loopEnd = 40.1;
+      vol.gain.setValueAtTime(0, t); vol.gain.linearRampToValueAtTime(.55, t + .6); src.connect(vol).connect(ac.destination);
+      src.start(t, .1 + ((cut?.currentTime || 0) / 1000) % 40);
+    };
+    b.type = 'button'; b.className = 'music'; b.onclick = () => { if (sound.on()) quiet = !quiet; else { quiet = false; sound.set(true); } music(); };
+    reel.before(b); sound.watch(music); document.addEventListener('visibilitychange', music); setInterval(music, 250); music();
+  }
   reel.onclick = () => { held = frame.classList.toggle('paused'); reel.textContent = held ? 'Play' : 'Pause'; reel.setAttribute('aria-pressed', held); sync(); };
 }
 document.querySelectorAll('.feature video').forEach(v => {
@@ -37,9 +99,14 @@ document.querySelectorAll('[data-video]').forEach(a => a.addEventListener('click
   if (e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
   const v = document.createElement('video');
-  v.src = a.href; v.poster = a.querySelector('img').currentSrc; v.controls = v.muted = v.playsInline = true;
+  v.src = a.href; v.poster = a.querySelector('img').currentSrc; v.controls = v.playsInline = true; v.volume = .8;
   v.setAttribute('aria-label', 'Reel of nine products');
-  a.replaceWith(v); v.focus(); go(v, true);
+  // pressing play is a clear yes to sound; the button on the video mutes it again
+  const box = document.createElement('div'), b = document.createElement('button'), home = a.closest('.showreel');
+  const tell = () => { b.textContent = v.muted ? 'Turn music on' : 'Mute music'; b.setAttribute('aria-pressed', !v.muted); home.classList.toggle('sounding', !v.paused && !v.muted); };
+  box.className = 'player'; b.type = 'button'; b.className = 'music'; b.onclick = () => { v.muted = !v.muted; };
+  ['volumechange', 'play', 'pause', 'ended'].forEach(k => v.addEventListener(k, tell));
+  a.replaceWith(box); box.append(v, b); tell(); v.focus(); v.play().catch(() => { v.muted = true; go(v, true); });
 }));
 // Closing section: copy the address, and show what time it is where I am.
 document.querySelectorAll('[data-copy]').forEach(b => {
@@ -134,6 +201,7 @@ if (scene && !still) {
     const dt = Math.min(.05, (now - then) / 1000 || 0); then = now;
     const goal = clamp(-scene.getBoundingClientRect().top / (scene.offsetHeight - H));
     const was = shown; shown = shown < 0 ? goal : Math.abs(goal - shown) < .0004 ? goal : mix(shown, goal, 1 - .0009 ** dt);
+    if (was >= 0) [[.02, 'swish'], [.44, 'rise'], [.64, 'bloom']].forEach(([p, n]) => was < p && shown >= p && sound.play(n));
     if (shown !== was || sparks.length || (shown > .3 && shown < .86)) draw(shown, dt);
     requestAnimationFrame(tick);
   };
