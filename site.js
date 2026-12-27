@@ -1,4 +1,4 @@
-// Plays only the demo on screen. The reel cuts every 4s, so its demo restarts with each cut.
+// Plays only the demo on screen. The reel cuts every 6s, so its demo restarts with each cut.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const go = (v, on) => on ? v.play().catch(() => {}) : v.pause();
 // Sound. Off until someone turns it on. Effects are made here with Web Audio; the music is two files.
@@ -7,7 +7,10 @@ const sound = (() => {
   if (!AC) return { on: () => false, play() {}, watch() {}, set() {}, ready: false };
   try { root.dataset.sound = localStorage.sound === 'on' ? 'on' : 'off'; } catch { root.dataset.sound = 'off'; }
   let ac, fx, hiss, last = 0;
+  // iPhones mute Web Audio when the ring switch is on silent, unless the page says it plays media
+  const media = v => { try { if (navigator.audioSession) navigator.audioSession.type = v ? 'playback' : 'auto'; } catch {} };
   const wake = () => {
+    media(true);
     if (!ac) {
       ac = new AC(); fx = ac.createGain(); fx.gain.value = .5; fx.connect(ac.destination);
       hiss = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
@@ -28,7 +31,7 @@ const sound = (() => {
   };
   return {
     ready: true, on, wake, watch: f => subs.push(f),
-    set(v) { root.dataset.sound = v ? 'on' : 'off'; try { localStorage.sound = v ? 'on' : 'off'; } catch {} if (v) wake(); subs.forEach(f => f()); if (v) kit.chime(); },
+    set(v) { root.dataset.sound = v ? 'on' : 'off'; try { localStorage.sound = v ? 'on' : 'off'; } catch {} if (v) wake(); subs.forEach(f => f()); if (v) kit.chime(); else media(false); },
     play(name) { if (!on() || !ac || ac.state !== 'running' || document.hidden) return; const n = performance.now(); if (name === 'tick' && n - last < 60) return; last = n; kit[name](); },
   };
 })();
@@ -37,8 +40,8 @@ if (sound.ready) {
   b.type = 'button'; b.className = 'sound'; b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><g class="waves"><path d="M15.500 9.200a4 4 0 0 1 0 5.600"/><path d="M18.300 6.500a8 8 0 0 1 0 11"/></g><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg><span>Sound</span>';
   b.onclick = () => sound.set(!sound.on());
   sound.watch(tell); tell(); document.querySelector('.bar nav').append(b);
-  // browsers only allow sound after a click or key press
-  ['pointerdown', 'keydown'].forEach(k => addEventListener(k, () => sound.on() && sound.wake()));
+  // browsers only allow sound after a click, a key press or, on phones, a finger lifting off
+  ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(k => addEventListener(k, () => sound.on() && sound.wake()));
   const hit = 'a,button';
   if (matchMedia('(hover:hover)').matches) document.addEventListener('pointerover', e => { const a = e.target.closest?.(hit); if (a && !a.contains(e.relatedTarget)) sound.play('tick'); });
   document.addEventListener('pointerdown', e => { const a = e.target.closest?.(hit); if (a && !a.matches('.sound,.music')) sound.play('pop'); });
@@ -58,7 +61,7 @@ if (reel) {
   frame.addEventListener('animationstart', sync);
   setInterval(() => seen && !held && sync(), 200);
   if (sound.ready) {
-    // music for the demos: a 40 second loop in step with the 40 second cut, so every cut lands on the beat
+    // music for the demos: a 40 second loop at 120 beats a minute, so every 6 second cut lands on the beat
     const b = document.createElement('button'); let quiet = false, tune, load, src, vol;
     const stop = () => { if (!src) return; const t = sound.wake().currentTime, s = src; vol.gain.cancelScheduledValues(t); vol.gain.setValueAtTime(vol.gain.value, t); vol.gain.linearRampToValueAtTime(0, t + .5); s.stop(t + .55); src = null; };
     const music = async () => {

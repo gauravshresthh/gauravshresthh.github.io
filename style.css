@@ -288,7 +288,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:36px;color:var(--
   @keyframes glow{0%{opacity:0;color:var(--lamp)}35%,75%{opacity:1}100%{opacity:0;color:var(--snow)}}
   @keyframes lift{from{clip-path:inset(0)}to{clip-path:inset(0 0 100%);visibility:hidden}}
 
-  .frame figure,.frame figure:first-child{animation:cut 40s calc(var(--n)*4s) infinite both}
+  .frame figure,.frame figure:first-child{animation:cut 60s calc(var(--n)*6s) infinite both}
   @keyframes cut{0%,10%{opacity:1}10.1%,100%{opacity:0}}
   .frame figure:not(:first-child){animation-fill-mode:none}
   .paused figure{animation-play-state:paused!important}
